@@ -1,17 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-import { Volume2, VolumeX } from 'lucide-react'
+import { AudioLines, VolumeX } from 'lucide-react'
 import {
-  AerialClimaxSection,
-  AltitudeRailHud,
-  AtmosphericSkyCanvas,
-  HorizonGateOverlay,
-  PatrikaMonolithStage,
-} from '@/components/cinematic'
+  FestivitiesCarousel,
+  FloatingPetalsBackdrop,
+  GlitterCurtainOpening,
+  OurStoryArchCarousel,
+  PullToRevealScroll,
+  RsvpAndPassSection,
+  VenueMapSection,
+} from '@/components/hybrid'
 import { getPersonalizedGuestName } from '@/data/weddingConfig'
-import { usePrefersReducedMotion } from '@/hooks/useMotionPreferences'
 import {
   getAudioMuted,
   setAudioMuted,
@@ -19,108 +17,47 @@ import {
   unlockAudio,
 } from '@/utils/audio'
 
-gsap.registerPlugin(ScrollTrigger)
-
-const SECTION_IDS = [
-  'ascent-start',
-  'ceremony-carnival',
-  'ceremony-mayra',
-  'ceremony-sangeet',
-  'ceremony-baraat',
-  'ceremony-reception',
-]
-
+/**
+ * Monish & Nandani — Hybrid Wedding Invitation Prototype
+ * ------------------------------------------------------
+ * Act 1 (Video 1 Inspiration): Ruby glitter veil → parting pleated crimson velvet curtains
+ *        → dancing royal Indian bride & groom beneath a golden diagonal spotlight.
+ * Bridge: Soft crimson satin drapery melting into warm blush-ivory editorial paper.
+ * Act 2 (Video 2 Second Half Inspiration):
+ *        1. Interactive "Pull to Reveal" golden scroll + live countdown + Add to Calendar
+ *        2. 3D fanned swipeable "Wedding Festivities" ceremony card deck
+ *        3. Arched "Our Story" portrait carousel
+ *        4. Illustrated "How to Reach" map card (Get Directions + Copy Address)
+ *        5. Personalized WhatsApp RSVP + Digital VIP Pass
+ */
 export function App() {
-  const reducedMotion = usePrefersReducedMotion()
   const guestName = useMemo(() => getPersonalizedGuestName(), [])
-  const [ascended, setAscended] = useState(false)
   const [muted, setMuted] = useState(() => getAudioMuted())
-  const [activeSection, setActiveSection] = useState('ascent-start')
+  const [replayKey, setReplayKey] = useState(0)
+  const [scrolledPastHero, setScrolledPastHero] = useState(false)
+  const saveTheDateRef = useRef<HTMLDivElement>(null)
 
-  // Continuous normalized scroll progress (0.0 -> 1.0) consumed by the 60fps sky canvas
-  const skyProgressRef = useRef(0)
-
-  // Lock page scrolling while the Horizon Opening Gate is active
   useEffect(() => {
-    document.body.style.overflow = ascended ? '' : 'hidden'
-    return () => {
-      document.body.style.overflow = ''
+    const onScroll = () => {
+      setScrolledPastHero(window.scrollY > window.innerHeight * 0.55)
     }
-  }, [ascended])
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-  // Sync scroll progress to AtmosphericSkyCanvas + active Altitude HUD
-  useEffect(() => {
-    if (!ascended) {
-      skyProgressRef.current = 0
-      return
-    }
+  const handleScrollToInvite = () => {
+    triggerHaptic(8)
+    saveTheDateRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
-    const updateProgress = () => {
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight,
-      )
-      skyProgressRef.current = Math.max(
-        0,
-        Math.min(1, window.scrollY / maxScroll),
-      )
-
-      // Determine current active altitude waypoint
-      let current = SECTION_IDS[0]
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id)
-        if (el) {
-          const rect = el.getBoundingClientRect()
-          if (rect.top <= window.innerHeight * 0.48) {
-            current = id
-          }
-        }
-      }
-      setActiveSection(current)
-    }
-
-    updateProgress()
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    window.addEventListener('resize', updateProgress, { passive: true })
-
-    if (reducedMotion) {
-      return () => {
-        window.removeEventListener('scroll', updateProgress)
-        window.removeEventListener('resize', updateProgress)
-      }
-    }
-
-    const lenis = new Lenis({
-      duration: 1.18,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.25,
-    })
-
-    lenis.on('scroll', () => {
-      ScrollTrigger.update()
-      updateProgress()
-    })
-
-    const rafCb = (time: number) => {
-      lenis.raf(time * 1000)
-    }
-    gsap.ticker.add(rafCb)
-    gsap.ticker.lagSmoothing(0)
-
-    const refreshTimer = window.setTimeout(() => {
-      ScrollTrigger.refresh()
-      updateProgress()
-    }, 140)
-
-    return () => {
-      window.clearTimeout(refreshTimer)
-      gsap.ticker.remove(rafCb)
-      lenis.destroy()
-      window.removeEventListener('scroll', updateProgress)
-      window.removeEventListener('resize', updateProgress)
-    }
-  }, [ascended, reducedMotion])
+  const handleReplayOpening = () => {
+    triggerHaptic(10)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.setTimeout(() => {
+      setReplayKey((k) => k + 1)
+    }, 350)
+  }
 
   const handleToggleMute = async () => {
     const nextMuted = !muted
@@ -132,62 +69,84 @@ export function App() {
     }
   }
 
-  const handleReplayAscent = () => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-    skyProgressRef.current = 0
-    setActiveSection('ascent-start')
-    setAscended(false)
-  }
-
   return (
-    <div className="relative min-h-dvh w-full overflow-x-clip bg-background text-foreground">
-      {/* Continuous 60fps Atmospheric Sky, Volumetric Clouds, Stepwell Ribs & Aerial Horizon */}
-      <AtmosphericSkyCanvas progressRef={skyProgressRef} />
+    <div className="relative min-h-dvh w-full overflow-x-clip bg-[#FCF5F2] text-[#2B1410]">
+      {/* ACT 1: Ruby Glitter → Parting Crimson Velvet Curtains → Dancing Couple Spotlight */}
+      <GlitterCurtainOpening
+        key={replayKey}
+        guestName={guestName}
+        onScrollToInvite={handleScrollToInvite}
+      />
 
-      {/* Minimal Floating Audio Toggle + Desktop Altitude Rail */}
-      {ascended ? (
-        <>
-          <button
-            type="button"
-            onClick={handleToggleMute}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            className="fixed right-3.5 top-3.5 z-40 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zari/55 bg-silk-paper/90 text-vermilion shadow-[0_8px_24px_rgba(43,20,16,0.18)] backdrop-blur-md transition-colors hover:border-vermilion"
-          >
-            {muted ? (
-              <VolumeX className="h-4 w-4 text-ink-muted" />
-            ) : (
-              <Volume2 className="h-4 w-4 text-vermilion" />
-            )}
-          </button>
-
-          <AltitudeRailHud activeId={activeSection} />
-        </>
-      ) : null}
-
-      {/* Act 0: Horizon Opening Gate (Brass Diya -> 3D Perspective Tilt Launch) */}
-      {!ascended ? (
-        <HorizonGateOverlay
-          guestName={guestName}
-          onAscend={() => setAscended(true)}
-        />
-      ) : null}
-
-      {/* Main Continuous 3D Atmospheric Ascent */}
-      <main
-        className={`relative z-10 transition-opacity duration-700 ${
-          ascended ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-        aria-hidden={!ascended}
+      {/* SEAMLESS BRIDGE: Draped Crimson Satin Folds → Warm Blush-Ivory Silk */}
+      <div
+        ref={saveTheDateRef}
+        aria-hidden="true"
+        className="crimson-satin-fold relative -mt-1 h-28 w-full sm:h-36"
       >
-        {/* Acts 0.5 → 4: Towering Ivory Kanjeevaram Monolith Climb */}
-        <PatrikaMonolithStage guestName={guestName} isReady={ascended} />
+        <svg
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 bottom-0 h-14 w-full sm:h-20"
+        >
+          <path
+            d="M0,48 C280,108 540,12 820,66 C1080,114 1280,44 1440,68 L1440,120 L0,120 Z"
+            fill="#F9ECEA"
+          />
+        </svg>
+      </div>
 
-        {/* Act 5: Bird's-Eye Aerial Climax (22 Feb Reception) + VIP Pass & WhatsApp RSVP */}
-        <AerialClimaxSection
+      {/* ACT 2: Blush-Ivory Editorial Invitation Flow (Video 2 Second-Half Inspiration) */}
+      <main className="blush-ivory-canvas relative w-full overflow-x-clip">
+        {/* Ambient drifting rose & marigold petals once past the curtain hero */}
+        {scrolledPastHero ? <FloatingPetalsBackdrop /> : null}
+
+        {/* Subtle decorative scalloped corner garlands */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(ellipse_at_0%_0%,rgba(232,162,178,0.42),transparent_48%),radial-gradient(ellipse_at_100%_0%,rgba(232,162,178,0.42),transparent_48%)]"
+        />
+
+        {/* Section 1: Save the Date — Interactive "Pull to Reveal" Scroll */}
+        <PullToRevealScroll />
+
+        <div className="mx-auto h-px w-36 bg-gradient-to-r from-transparent via-[#D8B6BA] to-transparent" />
+
+        {/* Section 2: Wedding Festivities — 3D Fanned Swipeable Card Carousel */}
+        <FestivitiesCarousel />
+
+        <div className="mx-auto h-px w-36 bg-gradient-to-r from-transparent via-[#D8B6BA] to-transparent" />
+
+        {/* Section 3: Our Story — Arched Portrait Frame Carousel */}
+        <OurStoryArchCarousel />
+
+        <div className="mx-auto h-px w-36 bg-gradient-to-r from-transparent via-[#D8B6BA] to-transparent" />
+
+        {/* Section 4: Location — Illustrated Map Card + Directions & Copy Address */}
+        <VenueMapSection />
+
+        <div className="mx-auto h-px w-36 bg-gradient-to-r from-transparent via-[#D8B6BA] to-transparent" />
+
+        {/* Section 5: Kindly Respond — RSVP & Digital VIP Pass */}
+        <RsvpAndPassSection
           guestName={guestName}
-          onReplayAscent={handleReplayAscent}
+          onReplayOpening={handleReplayOpening}
         />
       </main>
+
+      {/* Floating Bottom-Right Audio Button (matching Video 2's iconic minimal pill!) */}
+      <button
+        type="button"
+        onClick={handleToggleMute}
+        aria-label={muted ? 'Unmute chimes and audio' : 'Mute chimes and audio'}
+        className="fixed bottom-5 right-5 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#E6CFD4] bg-white/92 text-[#7D1935] shadow-[0_10px_28px_-6px_rgba(76,11,29,0.28)] backdrop-blur-md transition-transform hover:scale-105"
+      >
+        {muted ? (
+          <VolumeX className="h-4.5 w-4.5 text-[#9A7078]" />
+        ) : (
+          <AudioLines className="h-4.5 w-4.5 text-[#7D1935]" />
+        )}
+      </button>
     </div>
   )
 }

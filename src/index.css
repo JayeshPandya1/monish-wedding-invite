@@ -5,10 +5,20 @@
 
 @theme inline {
   /* Typography */
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-devanagari: "Noto Serif Devanagari", "Nirmala UI", Georgia, serif;
+
+  /* Hybrid Theme Tokens: Ruby Velvet Curtain + Blush Ivory Editorial */
+  --color-wine: var(--wine);
+  --color-wine-deep: var(--wine-deep);
+  --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
+  --color-gold-scroll: var(--gold-scroll);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
 
   /* Core Theme Tokens */
   --color-background: var(--background);
@@ -64,6 +74,15 @@
   --peacock-deep: #0d3f44;
   --ink: #2b1410;
   --ink-muted: #6b5240;
+
+  /* Hybrid Theme — Ruby Velvet Theatre → Warm Blush Ivory Editorial */
+  --wine: #7d1935;
+  --wine-deep: #4c0b1d;
+  --blush: #fcf5f2;
+  --blush-soft: #f6e7e5;
+  --gold-scroll: #c89742;
+  --gold-light: #f3dc9d;
+  --gold-dark: #875e18;
 
   /* shadcn Semantic Tokens (Bright Daylight Royal Heritage Default) */
   --background: #faf3e2;
@@ -174,4 +193,163 @@
 .bandhani-dots {
   background-image: radial-gradient(rgba(150, 36, 38, 0.22) 1.2px, transparent 1.2px);
   background-size: 14px 14px;
+}
+
+/* =====================================================================
+ * HYBRID THEME: Velvet Theatre Curtains + Editorial Blush Ivory Flow
+ * ===================================================================== */
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Realistic deep ruby-crimson pleated velvet theatre drapery */
+.velvet-curtain-left {
+  background:
+    linear-gradient(
+      90deg,
+      #1b0205 0%,
+      #4a0711 10%,
+      #7c0e1c 18%,
+      #3a040c 28%,
+      #8b1222 40%,
+      #2d0308 52%,
+      #7f101e 64%,
+      #3c040c 76%,
+      #9a1829 88%,
+      #240206 100%
+    ),
+    radial-gradient(ellipse at 70% 35%, rgba(255, 195, 140, 0.16), transparent 60%);
+  box-shadow:
+    inset -28px 0 48px rgba(0, 0, 0, 0.65),
+    18px 0 54px rgba(0, 0, 0, 0.72);
+}
+
+.velvet-curtain-right {
+  background:
+    linear-gradient(
+      270deg,
+      #1b0205 0%,
+      #4a0711 10%,
+      #7c0e1c 18%,
+      #3a040c 28%,
+      #8b1222 40%,
+      #2d0308 52%,
+      #7f101e 64%,
+      #3c040c 76%,
+      #9a1829 88%,
+      #240206 100%
+    ),
+    radial-gradient(ellipse at 30% 35%, rgba(255, 195, 140, 0.16), transparent 60%);
+  box-shadow:
+    inset 28px 0 48px rgba(0, 0, 0, 0.65),
+    -18px 0 54px rgba(0, 0, 0, 0.72);
+}
+
+/* Soft sculpted antique gold scroll roller */
+.gold-scroll-rod {
+  background: linear-gradient(
+    180deg,
+    #fff0bf 0%,
+    #e5be6a 24%,
+    #ba8731 58%,
+    #7f5613 85%,
+    #c6963e 100%
+  );
+  box-shadow:
+    0 6px 18px rgba(92, 56, 12, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.gold-scroll-knob {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff5cf 0%,
+    #ecc672 34%,
+    #b6822b 72%,
+    #6e470e 100%
+  );
+  box-shadow: 0 4px 12px rgba(72, 42, 8, 0.34);
+}
+
+/* Blush-ivory silk paper canvas for Video 2's airy second half */
+.blush-ivory-canvas {
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(244, 214, 221, 0.58) 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 22%, rgba(249, 232, 206, 0.55) 0%, transparent 52%),
+    radial-gradient(ellipse at 15% 60%, rgba(244, 214, 221, 0.48) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 88%, rgba(243, 220, 185, 0.45) 0%, transparent 52%),
+    linear-gradient(180deg, #f9ecea 0%, #fcf7f4 35%, #fdf8f5 70%, #f8eae8 100%);
+}
+
+/* Subtle crimson satin wave shimmer between dark stage and ivory flow */
+.crimson-satin-fold {
+  background:
+    radial-gradient(ellipse 110% 80% at 20% 25%, rgba(168, 28, 48, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 80% 40%, rgba(112, 12, 28, 0.6) 0%, transparent 60%),
+    linear-gradient(180deg, #1b0306 0%, #4e0814 42%, #8e1e36 74%, #f9ecea 100%);
+}
+
+@keyframes gentle-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes spotlight-breathe {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 0.94; }
+}
+
+@keyframes dust-rise {
+  0% { transform: translateY(20px) translateX(0px); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.55; }
+  100% { transform: translateY(-110px) translateX(18px); opacity: 0; }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(38px, 48vh, 0) rotate(140deg);
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-24px, 108vh, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+.animate-gentle-sway {
+  transform-origin: top center;
+  animation: gentle-sway 3.2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 3.4s ease-in-out infinite;
+}
+
+.animate-spotlight-breathe {
+  animation: spotlight-breathe 5.5s ease-in-out infinite;
+}
+
+/* Smooth hide scrollbar utility for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
