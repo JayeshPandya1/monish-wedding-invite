@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Typography */
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Nirmala UI", Georgia, serif;
+
+  /* Core Theme Tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Option 4: Kanjeevaram Ivory & Peacock Gold Tokens */
+  --color-silk-ivory: var(--silk-ivory);
+  --color-silk-cream: var(--silk-cream);
+  --color-silk-paper: var(--silk-paper);
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-deep: var(--vermilion-deep);
+  --color-zari: var(--zari);
+  --color-zari-bright: var(--zari-bright);
+  --color-peacock: var(--peacock);
+  --color-peacock-deep: var(--peacock-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Option 4 — Kanjeevaram Ivory, Kumkum Vermilion, Zari Gold & Peacock Teal */
+  --silk-ivory: #faf3e2;
+  --silk-cream: #efe1c2;
+  --silk-paper: #fffdf7;
+  --vermilion: #962426;
+  --vermilion-deep: #6e1719;
+  --zari: #b5811f;
+  --zari-bright: #e3b85a;
+  --peacock: #155d63;
+  --peacock-deep: #0d3f44;
+  --ink: #2b1410;
+  --ink-muted: #6b5240;
+
+  /* shadcn Semantic Tokens (Bright Daylight Royal Heritage Default) */
+  --background: #faf3e2;
+  --foreground: #2b1410;
+  --card: #fffdf7;
+  --card-foreground: #2b1410;
+  --popover: #fffdf7;
+  --popover-foreground: #2b1410;
+  --primary: #962426;
+  --primary-foreground: #fffdf7;
+  --secondary: #efe1c2;
+  --secondary-foreground: #2b1410;
+  --muted: #f3e8d0;
+  --muted-foreground: #6b5240;
+  --accent: #155d63;
+  --accent-foreground: #faf3e2;
+  --destructive: #962426;
+  --destructive-foreground: #fffdf7;
+  --border: rgba(181, 129, 31, 0.34);
+  --input: rgba(181, 129, 31, 0.42);
+  --ring: #b5811f;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    scroll-behavior: auto; /* Lenis handles silky inertial camera flight */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: 0.01em;
+  }
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+/* Hairline Temple Zari Gold Rule */
+.zari-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(181, 129, 31, 0.75) 50%,
+    transparent 100%
+  );
+}
+
+/* Woven Kanjeevaram Zari Silk Border Strip */
+.zari-silk-strip {
+  background: repeating-linear-gradient(
+    90deg,
+    #962426 0px,
+    #962426 12px,
+    #e3b85a 12px,
+    #e3b85a 15px,
+    #155d63 15px,
+    #155d63 27px,
+    #b5811f 27px,
+    #b5811f 30px
+  );
+}
+
+/* Luminous Temple Gold Text Gradient */
+.text-zari-gradient {
+  background: linear-gradient(
+    135deg,
+    #8f5e10 0%,
+    #b5811f 42%,
+    #e3b85a 68%,
+    #962426 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Architectural Matte Sandstone Paper Micro-Grain */
+.sandstone-grain {
+  background-image:
+    radial-gradient(rgba(150, 36, 38, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(181, 129, 31, 0.04) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Bandhani Subtle Dot Grid Accent (for Rajasthani Mayra Elevation) */
+.bandhani-dots {
+  background-image: radial-gradient(rgba(150, 36, 38, 0.22) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
