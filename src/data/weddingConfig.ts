@@ -126,10 +126,9 @@ export const weddingConfig: WeddingConfig = {
     monogram: 'M & N',
     hashtag: '#MonishKiNandini',
     devanagariInvocation: '॥ श्री गणेशाय नमः ॥',
-    blessingHeader: 'With the blessings of our families',
+    blessingHeader: 'With the blessings of the Vachheta Family',
     tagline: 'A royal celebration of two souls uniting across Ahmedabad & Udaipur',
-    // TODO: Replace with exact parents' / family names if desired
-    parentsLine: 'Cordially invited by the Families of Monish & Nandini',
+    parentsLine: 'Cordially invited by the Vachheta Family',
   },
 
   mainDate: {
@@ -349,7 +348,7 @@ export const weddingConfig: WeddingConfig = {
     // TODO: Replace with real WhatsApp phone (country code + digits, no '+' or spaces)
     whatsappPhone: '919876543210',
     rsvpByDate: '1 February 2027',
-    hostContactName: 'Monish & Nandini’s Families',
+    hostContactName: 'The Vachheta Family',
     buildMessage: (guestName: string) =>
       `Namaste! This is ${guestName}. I am thrilled to confirm my attendance for Monish & Nandini's wedding celebrations in Ahmedabad (18 Feb) & Udaipur (20 Feb 2027). Looking forward to celebrating with you!`,
   },
@@ -460,8 +459,8 @@ export function buildHostWhatsAppShareUrl(guestName: string): string {
   const message =
     `॥ श्री गणेशाय नमः ॥\n\n` +
     `${greeting}\n` +
-    `With the blessings of our families, we joyfully invite you to celebrate the wedding of *${weddingConfig.couple.groom} & ${weddingConfig.couple.bride}* on *${weddingConfig.mainDate.dateRangeDisplay}* (Ahmedabad & Udaipur).\n\n` +
-    `Tap your personal invitation below to open the wax seal:\n${inviteUrl}`
+    `You are cordially invited by *The Vachheta Family* to celebrate the wedding of *${weddingConfig.couple.groom} & ${weddingConfig.couple.bride}* on *${weddingConfig.mainDate.dateRangeDisplay}* (Ahmedabad & Udaipur).\n\n` +
+    `Tap your personal invitation below to open the doors:\n${inviteUrl}`
   return `https://wa.me/?text=${encodeURIComponent(message)}`
 }
 

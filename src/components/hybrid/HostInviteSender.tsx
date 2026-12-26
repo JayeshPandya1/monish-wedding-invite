@@ -152,7 +152,7 @@ export function HostInviteSender() {
           </p>
           <p className="mt-1 font-serif text-[19px] italic text-[#7D1935]">
             {cleanName
-              ? `Warmly welcoming you, ${cleanName}`
+              ? `Dear ${cleanName} · Cordially invited by The Vachheta Family`
               : 'Enter a name above to personalize'}
           </p>
           {personalizedUrl ? (
