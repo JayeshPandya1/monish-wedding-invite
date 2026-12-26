@@ -1,5 +1,5 @@
 /**
- * Single Source of Truth for Monish & Nandani's Wedding Patrika
+ * Single Source of Truth for Monish & Nandini's Wedding Patrika
  * -------------------------------------------------------------
  * Real details confirmed for The Hillock, Ahmedabad (18–22 Feb 2027).
  * Remaining customizable items (parents' names, WhatsApp phone, pre-wedding photo,
@@ -60,7 +60,7 @@ export interface WeddingConfig {
     mapsUrl: string
   }
   heroPortrait: {
-    /** TODO: Drop Monish & Nandani's compressed pre-wedding photo in /public/portrait.webp and set '/portrait.webp' */
+    /** TODO: Drop Monish & Nandini's compressed pre-wedding photo in /public/portrait.webp and set '/portrait.webp' */
     imageUrl: string
     imageAlt: string
     caption: string
@@ -91,14 +91,14 @@ const HILLOCK_ADDRESS = 'S.P. Ring Road, Near Vaishnodevi Circle, Ahmedabad, Guj
 export const weddingConfig: WeddingConfig = {
   couple: {
     groom: 'Monish',
-    bride: 'Nandani',
+    bride: 'Nandini',
     monogram: 'M & N',
-    hashtag: '#MonishKiNandani',
+    hashtag: '#MonishKiNandini',
     devanagariInvocation: '॥ श्री गणेशाय नमः ॥',
     blessingHeader: 'With the blessings of our families',
     tagline: 'A royal Rajasthani celebration of two souls ascending into forever',
     // TODO: Replace with exact parents' / family names if desired
-    parentsLine: 'Cordially invited by the Families of Monish & Nandani',
+    parentsLine: 'Cordially invited by the Families of Monish & Nandini',
   },
 
   mainDate: {
@@ -117,9 +117,9 @@ export const weddingConfig: WeddingConfig = {
   },
 
   heroPortrait: {
-    // TODO: Set to '/portrait.webp' once Monish & Nandani's pre-wedding portrait is placed in /public/
+    // TODO: Set to '/portrait.webp' once Monish & Nandini's pre-wedding portrait is placed in /public/
     imageUrl: '',
-    imageAlt: 'Monish and Nandani pre-wedding portrait',
+    imageAlt: 'Monish and Nandini pre-wedding portrait',
     caption: 'The Hillock, Ahmedabad · 18–22 February 2027',
     unicornProjectId: '',
   },
@@ -223,7 +223,7 @@ export const weddingConfig: WeddingConfig = {
         { label: 'Zari Gold', hex: '#B5811F' },
       ],
       description:
-        'Dhol beats, royal umbrellas, and showered marigold petals herald Monish’s sunlit procession to unite with Nandani in sacred wedding vows.',
+        'Dhol beats, royal umbrellas, and showered marigold petals herald Monish’s sunlit procession to unite with Nandini in sacred wedding vows.',
       atmosphereLabel: 'High-Sun Royal Gold Zenith',
     },
     {
@@ -266,22 +266,120 @@ export const weddingConfig: WeddingConfig = {
     // TODO: Replace with real WhatsApp phone (country code + digits, no '+' or spaces)
     whatsappPhone: '919876543210',
     rsvpByDate: '1 February 2027',
-    hostContactName: 'Monish & Nandani’s Families',
+    hostContactName: 'Monish & Nandini’s Families',
     buildMessage: (guestName: string) =>
-      `Namaste! This is ${guestName}. I am thrilled to confirm my attendance for Monish & Nandani's wedding celebrations at The Hillock, Ahmedabad (18–22 Feb 2027). Looking forward to celebrating with you!`,
+      `Namaste! This is ${guestName}. I am thrilled to confirm my attendance for Monish & Nandini's wedding celebrations at The Hillock, Ahmedabad (18–22 Feb 2027). Looking forward to celebrating with you!`,
   },
 }
 
+export const HOST_MODE_KEY = 'mn2027'
+export const DEFAULT_GENERIC_GREETING = 'Dear Family & Friends'
+
 /**
- * Extracts and sanitizes the `?guest=` URL parameter for dynamic personalization.
+ * Encodes a guest name into a compact URL-safe Base64 token (`?i=...`)
+ * so casual guests don't see a plain editable `?guest=Name` in the link.
+ */
+export function encodeGuestToken(rawName: string): string {
+  const clean = rawName.trim().replace(/\s+/g, ' ').slice(0, 42)
+  if (!clean) return ''
+  try {
+    const bytes = new TextEncoder().encode(clean)
+    let binary = ''
+    bytes.forEach((b) => {
+      binary += String.fromCharCode(b)
+    })
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '')
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Decodes a `?i=...` URL-safe Base64 token back into a sanitized guest name.
+ */
+export function decodeGuestToken(token: string): string | null {
+  const trimmed = token.trim()
+  if (!trimmed || trimmed.length > 120) return null
+  try {
+    const base64 = trimmed.replace(/-/g, '+').replace(/_/g, '/')
+    const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4)
+    const binary = atob(padded)
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0))
+    const decoded = new TextDecoder().decode(bytes).trim().replace(/\s+/g, ' ').slice(0, 42)
+    return decoded || null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Returns true when the dedicated Host Invite Sender URL (`?host=mn2027`) is opened.
+ */
+export function isHostShareMode(
+  search: string = typeof window !== 'undefined' ? window.location.search : '',
+): boolean {
+  const params = new URLSearchParams(search)
+  return params.get('host') === HOST_MODE_KEY
+}
+
+/**
+ * Extracts the personalized guest name from `?i=` (encoded) or `?guest=` (fallback),
+ * returning `null` when opened via the generic link.
+ */
+export function getCustomGuestName(
+  search: string = typeof window !== 'undefined' ? window.location.search : '',
+): string | null {
+  const params = new URLSearchParams(search)
+  const encoded = params.get('i')
+  if (encoded) {
+    const decoded = decodeGuestToken(encoded)
+    if (decoded) return decoded
+  }
+  const raw = params.get('guest')?.trim()
+  if (!raw) return null
+  return raw.replace(/\s+/g, ' ').slice(0, 42)
+}
+
+/**
+ * Returns the guest name for VIP Pass / RSVP (falls back to defaultGuestName).
  */
 export function getPersonalizedGuestName(
   search: string = typeof window !== 'undefined' ? window.location.search : '',
 ): string {
-  const params = new URLSearchParams(search)
-  const raw = params.get('guest')?.trim()
-  if (!raw) return weddingConfig.vipPass.defaultGuestName
-  return raw.replace(/\s+/g, ' ').slice(0, 42)
+  return getCustomGuestName(search) ?? weddingConfig.vipPass.defaultGuestName
+}
+
+/**
+ * Builds the clean base invite URL (strips query/hash parameters).
+ */
+export function getBaseInviteUrl(): string {
+  if (typeof window === 'undefined') return ''
+  return `${window.location.origin}${window.location.pathname}`
+}
+
+/**
+ * Builds an encoded personalized invite link (`?i=...`) for a specific guest.
+ */
+export function buildPersonalizedInviteUrl(guestName: string): string {
+  const base = getBaseInviteUrl()
+  const token = encodeGuestToken(guestName)
+  if (!token) return base
+  return `${base}?i=${encodeURIComponent(token)}`
+}
+
+/**
+ * Builds the direct WhatsApp share URL used by the Host Invite Sender.
+ */
+export function buildHostWhatsAppShareUrl(guestName: string): string {
+  const clean = guestName.trim().replace(/\s+/g, ' ').slice(0, 42)
+  const inviteUrl = buildPersonalizedInviteUrl(clean)
+  const greeting = clean ? `Dear ${clean},` : 'Dear Family & Friends,'
+  const message =
+    `॥ श्री गणेशाय नमः ॥\n\n` +
+    `${greeting}\n` +
+    `With the blessings of our families, we joyfully invite you to celebrate the wedding of *${weddingConfig.couple.groom} & ${weddingConfig.couple.bride}* at *${weddingConfig.mainDate.venueName}* (${weddingConfig.mainDate.dateRangeDisplay}).\n\n` +
+    `Tap your personal invitation below to open the seal:\n${inviteUrl}`
+  return `https://wa.me/?text=${encodeURIComponent(message)}`
 }
 
 /**

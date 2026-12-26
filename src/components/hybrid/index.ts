@@ -1,5 +1,6 @@
 export { FloatingPetalsBackdrop } from './FloatingPetalsBackdrop'
 export { GlitterCurtainOpening } from './GlitterCurtainOpening'
+export { HostInviteSender } from './HostInviteSender'
 export { PullToRevealScroll } from './PullToRevealScroll'
 export { FestivitiesCarousel } from './FestivitiesCarousel'
 export { OurStoryArchCarousel } from './OurStoryArchCarousel'

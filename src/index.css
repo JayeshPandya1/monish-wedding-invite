@@ -353,3 +353,35 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Antique Gold Hand-Stamped Wax Seal */
+.antique-wax-seal {
+  background: radial-gradient(
+    circle at 34% 28%,
+    #fff4c6 0%,
+    #e8c26b 28%,
+    #c69338 62%,
+    #8c5e14 90%,
+    #6c440a 100%
+  );
+  box-shadow:
+    0 10px 24px rgba(76, 11, 29, 0.34),
+    0 2px 6px rgba(108, 68, 10, 0.45),
+    inset 0 2px 3px rgba(255, 249, 224, 0.72),
+    inset 0 -3px 6px rgba(84, 50, 8, 0.55);
+}
+
+@keyframes seal-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(200, 151, 66, 0.42);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 0 0 14px rgba(200, 151, 66, 0);
+  }
+}
+
+.animate-seal-pulse {
+  animation: seal-pulse 2.6s ease-in-out infinite;
+}

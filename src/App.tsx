@@ -4,12 +4,17 @@ import {
   FestivitiesCarousel,
   FloatingPetalsBackdrop,
   GlitterCurtainOpening,
+  HostInviteSender,
   OurStoryArchCarousel,
   PullToRevealScroll,
   RsvpAndPassSection,
   VenueMapSection,
 } from '@/components/hybrid'
-import { getPersonalizedGuestName } from '@/data/weddingConfig'
+import {
+  getCustomGuestName,
+  getPersonalizedGuestName,
+  isHostShareMode,
+} from '@/data/weddingConfig'
 import {
   getAudioMuted,
   setAudioMuted,
@@ -18,33 +23,48 @@ import {
 } from '@/utils/audio'
 
 /**
- * Monish & Nandani — Hybrid Wedding Invitation Prototype
- * ------------------------------------------------------
- * Act 1 (Video 1 Inspiration): Ruby glitter veil → parting pleated crimson velvet curtains
- *        → dancing royal Indian bride & groom beneath a golden diagonal spotlight.
- * Bridge: Soft crimson satin drapery melting into warm blush-ivory editorial paper.
- * Act 2 (Video 2 Second Half Inspiration):
- *        1. Interactive "Pull to Reveal" golden scroll + live countdown + Add to Calendar
- *        2. 3D fanned swipeable "Wedding Festivities" ceremony card deck
- *        3. Arched "Our Story" portrait carousel
- *        4. Illustrated "How to Reach" map card (Get Directions + Copy Address)
- *        5. Personalized WhatsApp RSVP + Digital VIP Pass
+ * Monish & Nandini — Hybrid Wedding Invitation
+ * --------------------------------------------
+ * - Dedicated Host Link (`?host=mn2027`): opens the Host Invite Sender directly.
+ * - Guest Flow:
+ *   1. Sealed Blush-Ivory & Wine-Crimson Envelope with Antique Gold Wax Seal
+ *   2. Flowery & Sparkly Personalized Welcome Page
+ *   3. Crimson Velvet Curtain Reveal → Dancing Couple Spotlight (Monish & Nandini)
+ *   4. Pull to Reveal Scroll → 3D Festivities Deck → Our Story → Venue Map → RSVP & VIP Pass
  */
 export function App() {
+  const hostMode = useMemo(() => isHostShareMode(), [])
+  const customGuestName = useMemo(() => getCustomGuestName(), [])
   const guestName = useMemo(() => getPersonalizedGuestName(), [])
   const [muted, setMuted] = useState(() => getAudioMuted())
   const [replayKey, setReplayKey] = useState(0)
+  const [openingRevealed, setOpeningRevealed] = useState(false)
   const [scrolledPastHero, setScrolledPastHero] = useState(false)
   const saveTheDateRef = useRef<HTMLDivElement>(null)
 
+  // Keep page locked on the envelope & welcome stages until curtains part
   useEffect(() => {
+    if (hostMode) return
+    document.body.style.overflow = openingRevealed ? '' : 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [hostMode, openingRevealed])
+
+  useEffect(() => {
+    if (hostMode) return
     const onScroll = () => {
       setScrolledPastHero(window.scrollY > window.innerHeight * 0.55)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [hostMode])
+
+  // Dedicated Host Invite Sender view (`?host=mn2027`)
+  if (hostMode) {
+    return <HostInviteSender />
+  }
 
   const handleScrollToInvite = () => {
     triggerHaptic(8)
@@ -55,6 +75,7 @@ export function App() {
     triggerHaptic(10)
     window.scrollTo({ top: 0, behavior: 'smooth' })
     window.setTimeout(() => {
+      setOpeningRevealed(false)
       setReplayKey((k) => k + 1)
     }, 350)
   }
@@ -71,10 +92,11 @@ export function App() {
 
   return (
     <div className="relative min-h-dvh w-full overflow-x-clip bg-[#FCF5F2] text-[#2B1410]">
-      {/* ACT 1: Ruby Glitter → Parting Crimson Velvet Curtains → Dancing Couple Spotlight */}
+      {/* ACT 1: Sealed Envelope → Flowery Sparkly Welcome → Velvet Curtains → Dancing Couple */}
       <GlitterCurtainOpening
         key={replayKey}
-        guestName={guestName}
+        customGuestName={customGuestName}
+        onRevealComplete={() => setOpeningRevealed(true)}
         onScrollToInvite={handleScrollToInvite}
       />
 
@@ -96,7 +118,7 @@ export function App() {
         </svg>
       </div>
 
-      {/* ACT 2: Blush-Ivory Editorial Invitation Flow (Video 2 Second-Half Inspiration) */}
+      {/* ACT 2: Blush-Ivory Editorial Invitation Flow (Unchanged) */}
       <main className="blush-ivory-canvas relative w-full overflow-x-clip">
         {/* Ambient drifting rose & marigold petals once past the curtain hero */}
         {scrolledPastHero ? <FloatingPetalsBackdrop /> : null}
@@ -134,7 +156,7 @@ export function App() {
         />
       </main>
 
-      {/* Floating Bottom-Right Audio Button (matching Video 2's iconic minimal pill!) */}
+      {/* Floating Bottom-Right Audio Button */}
       <button
         type="button"
         onClick={handleToggleMute}
