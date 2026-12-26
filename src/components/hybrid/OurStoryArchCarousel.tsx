@@ -20,14 +20,14 @@ const STORY_SLIDES: StorySlide[] = [
   {
     id: 'carnival',
     caption: 'Colors & laughter',
-    subtitle: 'Sunlit courtyards await',
+    subtitle: '18 Feb · Rifle Club, Ahmedabad',
     image: './carnival-haldi-scene.jpg',
     objectPos: '50% 56%',
   },
   {
     id: 'mandap',
     caption: 'Sacred promises',
-    subtitle: '20 Feb 2027 · The Hillock',
+    subtitle: '20 Feb · KTS Garden, Udaipur',
     image: './ceremony-baraat.jpg',
     objectPos: '50% 42%',
   },

@@ -18,24 +18,34 @@ import { buildGoogleCalendarUrl, downloadWeddingIcs } from '@/utils/calendar'
 
 interface CardVisualTheme {
   image: string
-  /** Fallback gradient visible if image fails or while loading */
   tintGradient: string
   eyebrowColor: string
   accentHex: string
   icon: typeof Sun
   displayName: string
+  themePill?: string
   swatchSplit: [string, string]
 }
 
 const CARD_THEMES: Record<CeremonyEvent['id'], CardVisualTheme> = {
+  'ganesh-sthapana': {
+    image: './ceremony-ganesh.jpg',
+    tintGradient: 'linear-gradient(180deg, #E8A838 0%, #FBE5B0 65%, #FFFDFB 100%)',
+    eyebrowColor: '#9C6314',
+    accentHex: '#C98218',
+    icon: Sparkles,
+    displayName: 'Ganesh Sthapana',
+    swatchSplit: ['#EAB308', '#962426'],
+  },
   carnival: {
-    image: './carnival-haldi-scene.jpg',
-    tintGradient: 'linear-gradient(180deg, #F6B93B 0%, #FFE8B3 68%, #FFFDFB 100%)',
-    eyebrowColor: '#A96B16',
-    accentHex: '#E69F24',
+    image: './ceremony-carnival.jpg',
+    tintGradient: 'linear-gradient(180deg, #D6336C 0%, #FAD1A0 66%, #FFFDFB 100%)',
+    eyebrowColor: '#B52B5C',
+    accentHex: '#D6336C',
     icon: Sun,
     displayName: 'Carnival',
-    swatchSplit: ['#E69F24', '#D95D4E'],
+    themePill: 'Punjabi Theme',
+    swatchSplit: ['#D6336C', '#E69F24'],
   },
   mayra: {
     image: './ceremony-mayra.jpg',
@@ -61,7 +71,7 @@ const CARD_THEMES: Record<CeremonyEvent['id'], CardVisualTheme> = {
     eyebrowColor: '#7D1935',
     accentHex: '#7D1935',
     icon: Flame,
-    displayName: 'Baraat & Pheras',
+    displayName: 'Baraat Prasthan',
     swatchSplit: ['#962426', '#E3B85A'],
   },
   reception: {
@@ -76,9 +86,8 @@ const CARD_THEMES: Record<CeremonyEvent['id'], CardVisualTheme> = {
 }
 
 /**
- * ACT 2 · SECTION 2 — Inspired by Video 2 ("SWIPE THROUGH THE CELEBRATIONS · Wedding Festivities"):
- * 3D fanned horizontal swipeable card deck showcasing every ceremony at The Hillock, Ahmedabad.
- * Tap the active card to open its full itinerary, swatches & Add-to-Calendar sheet.
+ * ACT 2 · SECTION 2 — 3D Fanned Swipeable "Wedding Festivities" Card Deck
+ * Showcasing all 6 ceremonies across Rifle Club, Ahmedabad (18 Feb) & KTS Garden, Udaipur (20 Feb).
  */
 export function FestivitiesCarousel() {
   const ceremonies = weddingConfig.ceremonies
@@ -138,15 +147,40 @@ export function FestivitiesCarousel() {
         Wedding Festivities
       </h2>
 
+      {/* Quick Day Filter Jump Pills */}
+      <div className="mt-4 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => goTo(0)}
+          className={`cursor-pointer rounded-full border px-3.5 py-1 text-[10.5px] font-semibold tracking-[0.14em] uppercase transition ${
+            activeIndex <= 3
+              ? 'border-[#7D1935] bg-[#7D1935] text-white shadow-xs'
+              : 'border-[#DEC3C8] bg-white/80 text-[#7D4B55] hover:border-[#7D1935]'
+          }`}
+        >
+          18 Feb · Ahmedabad
+        </button>
+        <button
+          type="button"
+          onClick={() => goTo(4)}
+          className={`cursor-pointer rounded-full border px-3.5 py-1 text-[10.5px] font-semibold tracking-[0.14em] uppercase transition ${
+            activeIndex >= 4
+              ? 'border-[#7D1935] bg-[#7D1935] text-white shadow-xs'
+              : 'border-[#DEC3C8] bg-white/80 text-[#7D4B55] hover:border-[#7D1935]'
+          }`}
+        >
+          20 Feb · Udaipur
+        </button>
+      </div>
+
       {/* 3D Fanned Card Stage */}
       <div
-        className="relative mt-8 flex h-[438px] w-full max-w-[920px] items-center justify-center touch-pan-y select-none sm:h-[462px]"
+        className="relative mt-6 flex h-[446px] w-full max-w-[920px] items-center justify-center touch-pan-y select-none sm:h-[468px]"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        {/* Subtle Desktop Left/Right Arrows */}
         <button
           type="button"
           onClick={() => goTo(activeIndex - 1)}
@@ -199,13 +233,11 @@ export function FestivitiesCarousel() {
                   ? 'none'
                   : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease',
               }}
-              className={`absolute flex h-[408px] w-[282px] flex-col overflow-hidden rounded-[26px] border border-[#EAD5D7] bg-[#FFFDFB] shadow-[0_24px_56px_-18px_rgba(76,11,29,0.24)] sm:h-[430px] sm:w-[300px] ${
-                isCenter ? 'cursor-pointer' : 'cursor-pointer'
-              }`}
+              className="absolute flex h-[416px] w-[284px] cursor-pointer flex-col overflow-hidden rounded-[26px] border border-[#EAD5D7] bg-[#FFFDFB] shadow-[0_24px_56px_-18px_rgba(76,11,29,0.24)] sm:h-[436px] sm:w-[302px]"
             >
               {/* Top Rounded Artwork Window */}
               <div
-                className="relative h-[206px] w-full overflow-hidden sm:h-[222px]"
+                className="relative h-[204px] w-full overflow-hidden sm:h-[218px]"
                 style={{ background: visual.tintGradient }}
               >
                 {!failedImages[event.id] ? (
@@ -224,16 +256,21 @@ export function FestivitiesCarousel() {
                   </div>
                 )}
 
-                {/* Soft dreamy fade blending artwork cleanly into card ivory body */}
+                {visual.themePill ? (
+                  <span className="absolute right-3 top-3 rounded-full border border-white/60 bg-white/88 px-2.5 py-0.5 text-[9.5px] font-bold tracking-[0.14em] text-[#9E2450] uppercase shadow-xs backdrop-blur-xs">
+                    {visual.themePill}
+                  </span>
+                ) : null}
+
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FFFDFB] via-[#FFFDFB]/82 to-transparent"
                 />
               </div>
 
-              {/* Overlapping Circular Medallion Badge (Video 2 signature!) */}
+              {/* Overlapping Circular Medallion Badge */}
               <div className="relative z-10 -mt-9 flex justify-center">
-                <div className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-[#F0DFE1] bg-white shadow-[0_8px_22px_-6px_rgba(76,11,29,0.18)]">
+                <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full border border-[#F0DFE1] bg-white shadow-[0_8px_22px_-6px_rgba(76,11,29,0.18)]">
                   <IconComponent
                     className="h-6 w-6"
                     style={{ color: visual.accentHex }}
@@ -243,20 +280,20 @@ export function FestivitiesCarousel() {
               </div>
 
               {/* Card Typography Body */}
-              <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-3 text-center">
+              <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-2.5 text-center">
                 <p
-                  className="text-[10px] font-semibold tracking-[0.2em] uppercase"
+                  className="text-[10px] font-semibold tracking-[0.19em] uppercase"
                   style={{ color: visual.eyebrowColor }}
                 >
-                  {event.shortDay} · {event.timeLabel.replace(' onwards', '').toUpperCase()}
+                  {event.shortDay} · {event.timeLabel}
                 </p>
 
-                <h3 className="mt-1 font-serif text-[31px] leading-[1.06] font-medium text-[#7D1935]">
+                <h3 className="mt-1 font-serif text-[29px] leading-[1.06] font-medium text-[#7D1935]">
                   {visual.displayName}
                 </h3>
 
-                <p className="mt-1 line-clamp-1 text-[11.5px] text-[#7D5E64]">
-                  {event.venueZone}, The Hillock
+                <p className="mt-1 line-clamp-1 text-[11.5px] font-medium text-[#7D5E64]">
+                  {event.venueName}
                 </p>
 
                 {/* Signature Inset Dress Code Box */}
@@ -302,10 +339,10 @@ export function FestivitiesCarousel() {
       </div>
 
       <p className="mt-3 text-[10px] font-semibold tracking-[0.22em] text-[#9A7078] uppercase">
-        &lsaquo; &rsaquo; Swipe to see every function · Tap card for details
+        &lsaquo; &rsaquo; Swipe to see all 6 functions · Tap card for details
       </p>
 
-      {/* Detail Bottom Sheet / Modal for Selected Ceremony */}
+      {/* Detail Bottom Sheet / Modal */}
       {detailEvent ? (
         <div
           role="dialog"
@@ -339,18 +376,20 @@ export function FestivitiesCarousel() {
               <p className="text-[10px] font-semibold tracking-[0.24em] text-[#9A6070] uppercase">
                 {detailEvent.dateLabel} · {detailEvent.timeLabel}
               </p>
-              <h3 className="mt-1 font-serif text-[34px] leading-tight text-[#7D1935]">
+              <h3 className="mt-1 font-serif text-[32px] leading-tight text-[#7D1935]">
                 {CARD_THEMES[detailEvent.id].displayName}
+                {CARD_THEMES[detailEvent.id].themePill
+                  ? ` (${CARD_THEMES[detailEvent.id].themePill})`
+                  : ''}
               </h3>
               <p className="mt-1 flex items-center justify-center gap-1 text-xs font-medium text-[#6B4A52]">
                 <MapPin className="h-3.5 w-3.5 text-[#962426]" />
-                {detailEvent.venueZone}, {detailEvent.venueName}
+                {detailEvent.venueName}
               </p>
               <p className="mt-3 text-[13px] leading-relaxed text-[#5F4148]">
                 {detailEvent.description}
               </p>
 
-              {/* Full Dress Code Palette Swatches */}
               <div className="mt-4 rounded-2xl border border-[#EFE0E2] bg-[#FAF4F3] p-3.5">
                 <p className="text-[10px] font-bold tracking-[0.2em] text-[#9A7078] uppercase">
                   Dress Palette · {detailEvent.dressCodeTitle}
@@ -377,7 +416,7 @@ export function FestivitiesCarousel() {
                     downloadWeddingIcs({
                       title: `${weddingConfig.couple.groom} & ${weddingConfig.couple.bride} — ${detailEvent.name}`,
                       description: detailEvent.description,
-                      location: `${detailEvent.venueZone}, ${detailEvent.venueName}, ${detailEvent.venueAddress}`,
+                      location: `${detailEvent.venueName}, ${detailEvent.venueAddress}`,
                       startIso: detailEvent.startIso,
                       endIso: detailEvent.endIso,
                     })
@@ -391,7 +430,7 @@ export function FestivitiesCarousel() {
                   href={buildGoogleCalendarUrl({
                     title: `${weddingConfig.couple.groom} & ${weddingConfig.couple.bride} — ${detailEvent.name}`,
                     description: detailEvent.description,
-                    location: `${detailEvent.venueZone}, ${detailEvent.venueName}, ${detailEvent.venueAddress}`,
+                    location: `${detailEvent.venueName}, ${detailEvent.venueAddress}`,
                     startIso: detailEvent.startIso,
                     endIso: detailEvent.endIso,
                   })}

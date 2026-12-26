@@ -166,7 +166,7 @@ export function RsvpAndPassSection({
           {weddingConfig.couple.groom} &amp; {weddingConfig.couple.bride}
         </p>
         <p className="mt-1 text-[10px] font-semibold tracking-[0.26em] text-[#9A6E76] uppercase">
-          {weddingConfig.couple.hashtag} · 18–22 Feb 2027
+          {weddingConfig.couple.hashtag} · 18 &amp; 20 Feb 2027
         </p>
 
         <button
@@ -175,7 +175,7 @@ export function RsvpAndPassSection({
           className="mt-5 flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DEC3C8] bg-white/75 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-[#7D1935] uppercase transition hover:bg-white"
         >
           <RotateCcw className="h-3 w-3" />
-          Replay Curtain Opening
+          Replay Opening
         </button>
       </div>
     </section>

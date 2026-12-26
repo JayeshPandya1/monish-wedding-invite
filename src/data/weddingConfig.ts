@@ -1,9 +1,15 @@
 /**
- * Single Source of Truth for Monish & Nandini's Wedding Patrika
- * -------------------------------------------------------------
- * Real details confirmed for The Hillock, Ahmedabad (18–22 Feb 2027).
- * Remaining customizable items (parents' names, WhatsApp phone, pre-wedding photo,
- * optional Pheras/Reception exact times) are clearly marked with TODO.
+ * Single Source of Truth for Monish & Nandini's Wedding Invitation
+ * ----------------------------------------------------------------
+ * Confirmed Schedule:
+ * - Thu, 18 Feb 2027 · Rifle Club, Ahmedabad:
+ *   Ganesh Sthapana (7:00 AM), Carnival - Punjabi Theme (10:00 AM),
+ *   Mayra (4:00 PM), Sangeet (7:00 PM)
+ * - Sat, 20 Feb 2027 · KTS Garden, Udaipur:
+ *   Baraat Prasthan (2:00 PM), Reception (8:00 PM)
+ *
+ * Remaining customizable items (WhatsApp phone, parents' names, pre-wedding photos,
+ * dress code tweaks) are clearly marked with TODO.
  */
 
 export interface DressCodeSwatch {
@@ -11,8 +17,25 @@ export interface DressCodeSwatch {
   hex: string
 }
 
+export interface VenueInfo {
+  id: 'rifle-club' | 'kts-garden'
+  tabLabel: string
+  dateSummary: string
+  eventsSummary: string
+  name: string
+  shortCity: string
+  address: string
+  mapsUrl: string
+}
+
 export interface CeremonyEvent {
-  id: 'carnival' | 'mayra' | 'sangeet' | 'baraat' | 'reception'
+  id:
+    | 'ganesh-sthapana'
+    | 'carnival'
+    | 'mayra'
+    | 'sangeet'
+    | 'baraat'
+    | 'reception'
   /** Numeric chapter label on the monolith altitude scale */
   altitudeLabel: string
   name: string
@@ -23,6 +46,7 @@ export interface CeremonyEvent {
   /** ISO 8601 start/end strings used for .ics & Google Calendar exports */
   startIso: string
   endIso: string
+  venueId: VenueInfo['id']
   venueName: string
   venueZone: string
   venueAddress: string
@@ -54,11 +78,12 @@ export interface WeddingConfig {
     city: string
     venueName: string
     venueAddress: string
-    /** Primary Baraat / Wedding ISO range for Add-to-Calendar */
+    /** Primary Baraat Prasthan ISO range for Add-to-Calendar */
     startIso: string
     endIso: string
     mapsUrl: string
   }
+  venues: VenueInfo[]
   heroPortrait: {
     /** TODO: Drop Monish & Nandini's compressed pre-wedding photo in /public/portrait.webp and set '/portrait.webp' */
     imageUrl: string
@@ -84,9 +109,15 @@ export interface WeddingConfig {
   }
 }
 
-const HILLOCK_MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=The+Hillock+Ahmedabad+SP+Ring+Road+Vaishnodevi+Circle'
-const HILLOCK_ADDRESS = 'S.P. Ring Road, Near Vaishnodevi Circle, Ahmedabad, Gujarat'
+const RIFLE_CLUB_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Rifle+Club+Khanpur+Ahmedabad+Gujarat'
+const RIFLE_CLUB_ADDRESS =
+  'Military Education Campus, Khanpur, Ahmedabad, Gujarat 380054'
+
+const KTS_GARDEN_MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=KTS+Garden+Haridas+Ji+Ki+Magri+Udaipur+Rajasthan'
+const KTS_GARDEN_ADDRESS =
+  'Haridas Ji Ki Magri, Near Udai Vilas Road, Udaipur, Rajasthan 313001'
 
 export const weddingConfig: WeddingConfig = {
   couple: {
@@ -96,7 +127,7 @@ export const weddingConfig: WeddingConfig = {
     hashtag: '#MonishKiNandini',
     devanagariInvocation: '॥ श्री गणेशाय नमः ॥',
     blessingHeader: 'With the blessings of our families',
-    tagline: 'A royal Rajasthani celebration of two souls ascending into forever',
+    tagline: 'A royal celebration of two souls uniting across Ahmedabad & Udaipur',
     // TODO: Replace with exact parents' / family names if desired
     parentsLine: 'Cordially invited by the Families of Monish & Nandini',
   },
@@ -106,65 +137,116 @@ export const weddingConfig: WeddingConfig = {
     dateDisplay: '20',
     monthYear: 'February 2027',
     shortDate: '20 · 02 · 2027',
-    dateRangeDisplay: '18 – 22 February 2027',
-    city: 'Ahmedabad, Gujarat',
-    venueName: 'The Hillock, Ahmedabad',
-    venueAddress: HILLOCK_ADDRESS,
-    // Primary Baraat procession start time (Sat, 20 Feb 2027 · 2:00 PM IST)
+    dateRangeDisplay: '18 & 20 February 2027',
+    city: 'Ahmedabad & Udaipur',
+    venueName: 'KTS Garden, Udaipur',
+    venueAddress: KTS_GARDEN_ADDRESS,
+    // Primary Baraat Prasthan start time (Sat, 20 Feb 2027 · 2:00 PM IST)
     startIso: '2027-02-20T14:00:00+05:30',
-    endIso: '2027-02-20T20:00:00+05:30',
-    mapsUrl: HILLOCK_MAPS_URL,
+    endIso: '2027-02-20T23:30:00+05:30',
+    mapsUrl: KTS_GARDEN_MAPS_URL,
   },
+
+  venues: [
+    {
+      id: 'rifle-club',
+      tabLabel: '18 Feb · Ahmedabad',
+      dateSummary: 'Thursday, 18 February 2027',
+      eventsSummary: 'Ganesh Sthapana · Punjabi Carnival · Mayra · Sangeet',
+      name: 'Rifle Club, Ahmedabad',
+      shortCity: 'Ahmedabad',
+      address: RIFLE_CLUB_ADDRESS,
+      mapsUrl: RIFLE_CLUB_MAPS_URL,
+    },
+    {
+      id: 'kts-garden',
+      tabLabel: '20 Feb · Udaipur',
+      dateSummary: 'Saturday, 20 February 2027',
+      eventsSummary: 'Baraat Prasthan · Grand Reception',
+      name: 'KTS Garden, Udaipur',
+      shortCity: 'Udaipur',
+      address: KTS_GARDEN_ADDRESS,
+      mapsUrl: KTS_GARDEN_MAPS_URL,
+    },
+  ],
 
   heroPortrait: {
     // TODO: Set to '/portrait.webp' once Monish & Nandini's pre-wedding portrait is placed in /public/
     imageUrl: '',
     imageAlt: 'Monish and Nandini pre-wedding portrait',
-    caption: 'The Hillock, Ahmedabad · 18–22 February 2027',
+    caption: 'Ahmedabad & Udaipur · 18 & 20 February 2027',
     unicornProjectId: '',
   },
 
   ceremonies: [
     {
-      id: 'carnival',
-      altitudeLabel: '01 · MORNING CLOUDS',
-      name: 'Carnival',
-      subtitle: 'Sunlit Courtyard Revelry',
+      id: 'ganesh-sthapana',
+      altitudeLabel: '01 · AUSPICIOUS DAWN',
+      name: 'Ganesh Sthapana',
+      subtitle: 'Sacred Morning Invocation',
       dateLabel: 'Thursday, 18 Feb 2027',
-      shortDay: '18 FEB',
-      timeLabel: '10:00 AM onwards',
-      startIso: '2027-02-18T10:00:00+05:30',
-      endIso: '2027-02-18T14:00:00+05:30',
-      venueName: 'The Hillock, Ahmedabad',
-      venueZone: 'Sunlit Lawns',
-      venueAddress: HILLOCK_ADDRESS,
-      mapsUrl: HILLOCK_MAPS_URL,
-      // TODO: Adjust dress code palette if desired
-      dressCodeTitle: 'Saffron, Marigold & Ivory',
+      shortDay: 'THU · 18 FEB',
+      timeLabel: '7:00 AM',
+      startIso: '2027-02-18T07:00:00+05:30',
+      endIso: '2027-02-18T09:00:00+05:30',
+      venueId: 'rifle-club',
+      venueName: 'Rifle Club, Ahmedabad',
+      venueZone: 'Rifle Club, Ahmedabad',
+      venueAddress: RIFLE_CLUB_ADDRESS,
+      mapsUrl: RIFLE_CLUB_MAPS_URL,
+      // TODO: Adjust dress code if desired
+      dressCodeTitle: 'Auspicious Haldi Yellow & Ivory',
       dressCodeSwatches: [
-        { label: 'Marigold', hex: '#E69F24' },
-        { label: 'Ivory Silk', hex: '#FAF3E2' },
-        { label: 'Coral', hex: '#D95D4E' },
+        { label: 'Haldi Gold', hex: '#EAB308' },
+        { label: 'Pure Ivory', hex: '#FAF3E2' },
+        { label: 'Kumkum', hex: '#962426' },
       ],
       description:
-        'A radiant morning of sunlit festivities, folk melodies, playful games, and vibrant Rajasthani hospitality beneath open skies.',
-      atmosphereLabel: 'Dawn Horizon → Sunlit Morning',
+        'Beginning the wedding festivities with sacred Vedic chants, marigold garlands, and Lord Ganesha’s blessings for a joyous new chapter.',
+      atmosphereLabel: 'Sacred Golden Sunrise',
+    },
+    {
+      id: 'carnival',
+      altitudeLabel: '02 · PUNJABI CARNIVAL',
+      name: 'Carnival',
+      subtitle: 'Punjabi Theme Revelry',
+      dateLabel: 'Thursday, 18 Feb 2027',
+      shortDay: 'THU · 18 FEB',
+      timeLabel: '10:00 AM',
+      startIso: '2027-02-18T10:00:00+05:30',
+      endIso: '2027-02-18T14:00:00+05:30',
+      venueId: 'rifle-club',
+      venueName: 'Rifle Club, Ahmedabad',
+      venueZone: 'Rifle Club, Ahmedabad',
+      venueAddress: RIFLE_CLUB_ADDRESS,
+      mapsUrl: RIFLE_CLUB_MAPS_URL,
+      // TODO: Adjust dress code if desired
+      dressCodeTitle: 'Vibrant Phulkari & Patiala Chic',
+      dressCodeSwatches: [
+        { label: 'Phulkari Pink', hex: '#D6336C' },
+        { label: 'Mustard', hex: '#E69F24' },
+        { label: 'Paranda Teal', hex: '#148F99' },
+      ],
+      description:
+        'High-energy Punjabi carnival morning — vibrant Phulkari drapes, dhol beats, bhangra grooves, playful games, and sunlit festivities.',
+      atmosphereLabel: 'Vibrant Punjabi Daylight',
     },
     {
       id: 'mayra',
-      altitudeLabel: '02 · GOLDEN JHAROKHA',
+      altitudeLabel: '03 · GOLDEN JHAROKHA',
       name: 'Mayra',
       subtitle: 'Maternal Blessings & Heritage',
       dateLabel: 'Thursday, 18 Feb 2027',
-      shortDay: '18 FEB',
-      timeLabel: '4:00 PM onwards',
+      shortDay: 'THU · 18 FEB',
+      timeLabel: '4:00 PM',
       startIso: '2027-02-18T16:00:00+05:30',
       endIso: '2027-02-18T18:30:00+05:30',
-      venueName: 'The Hillock, Ahmedabad',
-      venueZone: 'Heritage Courtyard',
-      venueAddress: HILLOCK_ADDRESS,
-      mapsUrl: HILLOCK_MAPS_URL,
-      // TODO: Adjust dress code palette if desired
+      venueId: 'rifle-club',
+      venueName: 'Rifle Club, Ahmedabad',
+      venueZone: 'Rifle Club, Ahmedabad',
+      venueAddress: RIFLE_CLUB_ADDRESS,
+      mapsUrl: RIFLE_CLUB_MAPS_URL,
+      // TODO: Adjust dress code if desired
       dressCodeTitle: 'Bandhani Crimson & Zari Gold',
       dressCodeSwatches: [
         { label: 'Kumkum', hex: '#962426' },
@@ -172,94 +254,95 @@ export const weddingConfig: WeddingConfig = {
         { label: 'Bandhani Rose', hex: '#C85662' },
       ],
       description:
-        'An emotional Rajasthani tradition honoring maternal love — brass thaals, vibrant Bandhani hues, auspicious songs, and timeless family bonds.',
-      atmosphereLabel: 'Golden-Hour Sandstone & Stepwell Geometry',
+        'A cherished Rajasthani tradition honoring maternal love — brass thaals, vibrant Bandhani hues, heartfelt folk songs, and timeless family bonds.',
+      atmosphereLabel: 'Golden-Hour Sandstone Heritage',
     },
     {
       id: 'sangeet',
-      altitudeLabel: '03 · ABOVE THE CLOUDS',
+      altitudeLabel: '04 · PEACOCK TWILIGHT',
       name: 'Sangeet',
-      subtitle: 'Peacock Twilight & Rhythm',
+      subtitle: 'Glamour, Music & Dance',
       dateLabel: 'Thursday, 18 Feb 2027',
-      shortDay: '18 FEB',
-      timeLabel: '7:00 PM onwards',
+      shortDay: 'THU · 18 FEB',
+      timeLabel: '7:00 PM',
       startIso: '2027-02-18T19:00:00+05:30',
       endIso: '2027-02-19T00:00:00+05:30',
-      venueName: 'The Hillock, Ahmedabad',
-      venueZone: 'Wellington Ballroom',
-      venueAddress: HILLOCK_ADDRESS,
-      mapsUrl: HILLOCK_MAPS_URL,
-      // TODO: Adjust dress code palette if desired
-      dressCodeTitle: 'Peacock Teal & Temple Gold',
+      venueId: 'rifle-club',
+      venueName: 'Rifle Club, Ahmedabad',
+      venueZone: 'Rifle Club, Ahmedabad',
+      venueAddress: RIFLE_CLUB_ADDRESS,
+      mapsUrl: RIFLE_CLUB_MAPS_URL,
+      // TODO: Adjust dress code if desired
+      dressCodeTitle: 'Peacock Teal & Shimmer Gold',
       dressCodeSwatches: [
         { label: 'Peacock Teal', hex: '#155D63' },
         { label: 'Temple Gold', hex: '#E3B85A' },
-        { label: 'Deep Vermilion', hex: '#6E1719' },
+        { label: 'Wine Velvet', hex: '#7D1935' },
       ],
       description:
-        'Rising above the cloud deck into a starlit peacock-teal evening of family performances, live rhythms, and dancing beneath grand chandeliers.',
-      atmosphereLabel: 'Cloud Break → Peacock-Teal Stratosphere',
+        'An electric starlit evening of family dance performances, live music, and celebration beneath glittering lights and chandeliers.',
+      atmosphereLabel: 'Peacock-Teal Starlit Evening',
     },
     {
       id: 'baraat',
-      altitudeLabel: '04 · ROYAL SUN ZENITH',
-      name: 'The Baraat',
-      subtitle: 'Grand Procession & Sacred Union',
+      altitudeLabel: '05 · ROYAL PROCESSION',
+      name: 'Baraat Prasthan',
+      subtitle: 'Grand Procession & Wedding Vows',
       dateLabel: 'Saturday, 20 Feb 2027',
-      shortDay: '20 FEB',
-      // TODO: Add exact Pheras / Hast Melap timing if separate from 2:00 PM Baraat
-      timeLabel: '2:00 PM onwards',
+      shortDay: 'SAT · 20 FEB',
+      timeLabel: '2:00 PM',
       startIso: '2027-02-20T14:00:00+05:30',
-      endIso: '2027-02-20T20:00:00+05:30',
-      venueName: 'The Hillock, Ahmedabad',
-      venueZone: 'Grand Procession Courtyard & Mandap',
-      venueAddress: HILLOCK_ADDRESS,
-      mapsUrl: HILLOCK_MAPS_URL,
-      // TODO: Adjust dress code palette if desired
+      endIso: '2027-02-20T19:00:00+05:30',
+      venueId: 'kts-garden',
+      venueName: 'KTS Garden, Udaipur',
+      venueZone: 'KTS Garden, Udaipur',
+      venueAddress: KTS_GARDEN_ADDRESS,
+      mapsUrl: KTS_GARDEN_MAPS_URL,
+      // TODO: Adjust dress code if desired
       dressCodeTitle: 'Royal Kanjeevaram & Heritage Ethnic',
       dressCodeSwatches: [
-        { label: 'Silk Ivory', hex: '#FAF3E2' },
         { label: 'Vermilion', hex: '#962426' },
         { label: 'Zari Gold', hex: '#B5811F' },
+        { label: 'Silk Ivory', hex: '#FAF3E2' },
       ],
       description:
-        'Dhol beats, royal umbrellas, and showered marigold petals herald Monish’s sunlit procession to unite with Nandini in sacred wedding vows.',
-      atmosphereLabel: 'High-Sun Royal Gold Zenith',
+        'Dhol beats, royal umbrellas, and showered marigold petals herald Monish’s grand Udaipur procession to unite with Nandini in sacred vows.',
+      atmosphereLabel: 'Royal Udaipur Sun Zenith',
     },
     {
       id: 'reception',
-      altitudeLabel: '05 · AERIAL HORIZON',
+      altitudeLabel: '06 · GRAND FINALE',
       name: 'Reception',
-      subtitle: 'Grand Finale Banquet',
-      dateLabel: 'Monday, 22 Feb 2027',
-      shortDay: '22 FEB',
-      // TODO: Confirm exact evening start time for the 22 Feb Reception
-      timeLabel: '7:30 PM onwards',
-      startIso: '2027-02-22T19:30:00+05:30',
-      endIso: '2027-02-22T23:30:00+05:30',
-      venueName: 'The Hillock, Ahmedabad',
-      venueZone: 'Grand Lawn & Chandelier Hall',
-      venueAddress: HILLOCK_ADDRESS,
-      mapsUrl: HILLOCK_MAPS_URL,
-      // TODO: Adjust dress code palette if desired
-      dressCodeTitle: 'Regal Couture & Zari Elegance',
+      subtitle: 'Starlit Udaipur Celebration',
+      dateLabel: 'Saturday, 20 Feb 2027',
+      shortDay: 'SAT · 20 FEB',
+      timeLabel: '8:00 PM',
+      startIso: '2027-02-20T20:00:00+05:30',
+      endIso: '2027-02-20T23:45:00+05:30',
+      venueId: 'kts-garden',
+      venueName: 'KTS Garden, Udaipur',
+      venueZone: 'KTS Garden, Udaipur',
+      venueAddress: KTS_GARDEN_ADDRESS,
+      mapsUrl: KTS_GARDEN_MAPS_URL,
+      // TODO: Adjust dress code if desired
+      dressCodeTitle: 'Regal Couture & Champagne Zari',
       dressCodeSwatches: [
-        { label: 'Peacock Deep', hex: '#0D3F44' },
-        { label: 'Champagne Zari', hex: '#E3B85A' },
-        { label: 'Silk Ivory', hex: '#FAF3E2' },
+        { label: 'Midnight Teal', hex: '#0D3F44' },
+        { label: 'Champagne Gold', hex: '#E3B85A' },
+        { label: 'Blush Ivory', hex: '#FAF3E2' },
       ],
       description:
-        'An unforgettable evening celebrating the newlyweds with heartfelt blessings, candlelit melodies, and a royal celebratory feast.',
-      atmosphereLabel: 'Bird’s-Eye Horizon Over The Hillock',
+        'An unforgettable Udaipur evening welcoming the newlyweds with warm blessings, candlelit melodies, and a grand celebratory feast.',
+      atmosphereLabel: 'Candlelit Udaipur Gardens',
     },
   ],
 
   vipPass: {
     defaultGuestName: 'Honored Guest',
-    passLabel: 'ROYAL PATRIKA VIP PASS',
+    passLabel: 'ROYAL WEDDING VIP PASS',
     seatTier: 'All-Ceremony Access',
     passNumberPrefix: 'MN-2027',
-    venueShort: 'THE HILLOCK · AHMEDABAD',
+    venueShort: 'AHMEDABAD · UDAIPUR',
   },
 
   rsvp: {
@@ -268,7 +351,7 @@ export const weddingConfig: WeddingConfig = {
     rsvpByDate: '1 February 2027',
     hostContactName: 'Monish & Nandini’s Families',
     buildMessage: (guestName: string) =>
-      `Namaste! This is ${guestName}. I am thrilled to confirm my attendance for Monish & Nandini's wedding celebrations at The Hillock, Ahmedabad (18–22 Feb 2027). Looking forward to celebrating with you!`,
+      `Namaste! This is ${guestName}. I am thrilled to confirm my attendance for Monish & Nandini's wedding celebrations in Ahmedabad (18 Feb) & Udaipur (20 Feb 2027). Looking forward to celebrating with you!`,
   },
 }
 
@@ -377,8 +460,8 @@ export function buildHostWhatsAppShareUrl(guestName: string): string {
   const message =
     `॥ श्री गणेशाय नमः ॥\n\n` +
     `${greeting}\n` +
-    `With the blessings of our families, we joyfully invite you to celebrate the wedding of *${weddingConfig.couple.groom} & ${weddingConfig.couple.bride}* at *${weddingConfig.mainDate.venueName}* (${weddingConfig.mainDate.dateRangeDisplay}).\n\n` +
-    `Tap your personal invitation below to open the seal:\n${inviteUrl}`
+    `With the blessings of our families, we joyfully invite you to celebrate the wedding of *${weddingConfig.couple.groom} & ${weddingConfig.couple.bride}* on *${weddingConfig.mainDate.dateRangeDisplay}* (Ahmedabad & Udaipur).\n\n` +
+    `Tap your personal invitation below to open the wax seal:\n${inviteUrl}`
   return `https://wa.me/?text=${encodeURIComponent(message)}`
 }
 

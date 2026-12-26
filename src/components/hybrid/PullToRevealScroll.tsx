@@ -228,7 +228,7 @@ export function PullToRevealScroll() {
             <div className="my-3 h-px w-20 bg-[#D7B377]/70" />
 
             <p className="text-[11px] leading-relaxed font-medium text-[#7A5058]">
-              Baraat at 2:00 PM · {weddingConfig.mainDate.venueName}
+              Baraat Prasthan · 2:00 PM · {weddingConfig.mainDate.venueName}
             </p>
           </div>
         </div>
@@ -288,7 +288,7 @@ export function PullToRevealScroll() {
         <div className="rounded-full border border-[#DFC4C8] bg-white/80 px-5 py-2 text-[12px] font-medium text-[#7D4B55] shadow-sm backdrop-blur-sm">
           {revealed
             ? `See you on ${weddingConfig.mainDate.dayOfWeek}, 20 February 2027`
-            : '18 – 22 February 2027 · Ahmedabad'}
+            : '18 & 20 February 2027 · Ahmedabad & Udaipur'}
         </div>
 
         {/* Live Countdown Row */}
