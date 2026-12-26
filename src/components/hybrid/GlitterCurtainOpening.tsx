@@ -24,9 +24,9 @@ interface GlitterCurtainOpeningProps {
 }
 
 type OpeningPhase =
-  | 'envelope'
-  | 'opening'
-  | 'welcome'
+  | 'doors'
+  | 'unveiling-card'
+  | 'card'
   | 'blooming'
   | 'revealed'
 
@@ -54,93 +54,160 @@ const PARTICLE_COLORS = [
   '#C75A75',
 ]
 
-/** Delicate watercolor-style botanical floral corner sprig */
-function CornerFloralSprig({ className = '' }: { className?: string }) {
+/**
+ * Ornate Baroque scalloped embossed plaque (`TAP TO OPEN`) rendered identically
+ * inside the left & right gatefold door halves so it literally splits cleanly
+ * down the center seam as the embossed doors glide apart!
+ */
+function BaroqueTapPlaque({ side }: { side: 'left' | 'right' }) {
   return (
-    <svg
-      viewBox="0 0 160 160"
-      className={className}
-      fill="none"
+    <div
       aria-hidden="true"
+      className={`pointer-events-none absolute top-1/2 z-20 h-[196px] w-[156px] -translate-y-1/2 drop-shadow-[0_14px_24px_rgba(76,18,32,0.34)] sm:h-[214px] sm:w-[172px] ${
+        side === 'left'
+          ? 'right-0 translate-x-1/2'
+          : 'left-0 -translate-x-1/2'
+      }`}
     >
-      <path
-        d="M8 150 C24 108 58 62 128 18"
-        stroke="#C89742"
-        strokeWidth="1.2"
-        strokeOpacity="0.6"
-      />
-      <path
-        d="M22 128 C54 114 96 92 142 56"
-        stroke="#C89742"
-        strokeWidth="1"
-        strokeOpacity="0.45"
-      />
-      <ellipse
-        cx="46"
-        cy="98"
-        rx="14"
-        ry="5.5"
-        transform="rotate(-38 46 98)"
-        fill="#DEC497"
-        fillOpacity="0.45"
-      />
-      <ellipse
-        cx="84"
-        cy="62"
-        rx="13"
-        ry="5"
-        transform="rotate(-28 84 62)"
-        fill="#DEC497"
-        fillOpacity="0.4"
-      />
-      <ellipse
-        cx="112"
-        cy="78"
-        rx="11"
-        ry="4.5"
-        transform="rotate(-12 112 78)"
-        fill="#E5C89A"
-        fillOpacity="0.38"
-      />
-      <g transform="translate(36, 44)">
-        <circle cx="0" cy="-10" r="10" fill="#F2B8C6" fillOpacity="0.72" />
-        <circle cx="10" cy="-2" r="10" fill="#EBA3B6" fillOpacity="0.7" />
-        <circle cx="6" cy="9" r="10" fill="#F5C7D3" fillOpacity="0.72" />
-        <circle cx="-7" cy="9" r="10" fill="#E89CB0" fillOpacity="0.68" />
-        <circle cx="-10" cy="-2" r="10" fill="#F4C2CF" fillOpacity="0.7" />
-        <circle cx="0" cy="0" r="5" fill="#D9A84E" fillOpacity="0.85" />
-      </g>
-      <g transform="translate(88, 28) scale(0.72)">
-        <circle cx="0" cy="-10" r="10" fill="#F6CDD7" fillOpacity="0.72" />
-        <circle cx="10" cy="-2" r="10" fill="#E397AA" fillOpacity="0.66" />
-        <circle cx="6" cy="9" r="10" fill="#F5C4D0" fillOpacity="0.7" />
-        <circle cx="-7" cy="9" r="10" fill="#D98399" fillOpacity="0.6" />
-        <circle cx="-10" cy="-2" r="10" fill="#F7D3DC" fillOpacity="0.72" />
-        <circle cx="0" cy="0" r="4.5" fill="#C89742" fillOpacity="0.88" />
-      </g>
-      <g transform="translate(26, 98) scale(0.62)">
-        <circle cx="0" cy="-9" r="9" fill="#F3BDCB" fillOpacity="0.72" />
-        <circle cx="9" cy="0" r="9" fill="#E598AC" fillOpacity="0.68" />
-        <circle cx="0" cy="9" r="9" fill="#F5C7D3" fillOpacity="0.72" />
-        <circle cx="-9" cy="0" r="9" fill="#DF8CA2" fillOpacity="0.66" />
-        <circle cx="0" cy="0" r="4" fill="#C89742" fillOpacity="0.9" />
-      </g>
-      <circle cx="122" cy="34" r="3.5" fill="#9E2D4C" fillOpacity="0.52" />
-      <circle cx="64" cy="78" r="2.6" fill="#C89742" fillOpacity="0.75" />
-      <circle cx="104" cy="52" r="2.2" fill="#E5BE6A" fillOpacity="0.85" />
-    </svg>
+      <svg
+        viewBox="0 0 180 226"
+        className="h-full w-full overflow-visible"
+        fill="none"
+      >
+        <defs>
+          <linearGradient id={`plaquePaper-${side}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF7EE" />
+            <stop offset="52%" stopColor="#F8E7D6" />
+            <stop offset="100%" stopColor="#EED4BE" />
+          </linearGradient>
+          <linearGradient id={`plaqueGold-${side}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#DFB66A" />
+            <stop offset="50%" stopColor="#B48132" />
+            <stop offset="100%" stopColor="#8A5D19" />
+          </linearGradient>
+        </defs>
+
+        {/* Outer Baroque Scalloped Cartouche Shape */}
+        <path
+          d="M90 6
+             C104 6, 112 18, 125 18
+             C140 18, 152 29, 152 44
+             C152 57, 166 64, 166 80
+             C166 93, 174 102, 174 113
+             C174 124, 166 133, 166 146
+             C166 162, 152 169, 152 182
+             C152 197, 140 208, 125 208
+             C112 208, 104 220, 90 220
+             C76 220, 68 208, 55 208
+             C40 208, 28 197, 28 182
+             C28 169, 14 162, 14 146
+             C14 133, 6 124, 6 113
+             C6 102, 14 93, 14 80
+             C14 64, 28 57, 28 44
+             C28 29, 40 18, 55 18
+             C68 18, 76 6, 90 6 Z"
+          fill={`url(#plaquePaper-${side})`}
+          stroke={`url(#plaqueGold-${side})`}
+          strokeWidth="2.4"
+        />
+
+        {/* Inner Filigree Scalloped Frame */}
+        <path
+          d="M90 17
+             C101 17, 108 27, 120 27
+             C133 27, 142 36, 142 49
+             C142 60, 154 67, 154 81
+             C154 93, 162 103, 162 113
+             C162 123, 154 133, 154 145
+             C154 159, 142 166, 142 177
+             C142 190, 133 199, 120 199
+             C108 199, 101 209, 90 209
+             C79 209, 72 199, 60 199
+             C47 199, 38 190, 38 177
+             C38 166, 26 159, 26 145
+             C26 133, 18 123, 18 113
+             C18 103, 26 93, 26 81
+             C26 67, 38 60, 38 49
+             C38 36, 47 27, 60 27
+             C72 27, 79 17, 90 17 Z"
+          fill="none"
+          stroke={`url(#plaqueGold-${side})`}
+          strokeWidth="1.25"
+          strokeOpacity="0.85"
+        />
+
+        {/* Top Botanical Floral Sprig */}
+        <g transform="translate(90, 62)" fill="#9E6F2B" fillOpacity="0.82">
+          <path d="M0 -14 C4 -8 4 -2 0 4 C-4 -2 -4 -8 0 -14 Z" />
+          <path d="M-2 2 C-10 -2 -14 -8 -16 -12 C-9 -10 -4 -5 -2 2 Z" />
+          <path d="M2 2 C10 -2 14 -8 16 -12 C9 -10 4 -5 2 2 Z" />
+          <circle cx="0" cy="9" r="1.8" />
+        </g>
+
+        {/* Bottom Botanical Floral Sprig */}
+        <g transform="translate(90, 164) rotate(180)" fill="#9E6F2B" fillOpacity="0.82">
+          <path d="M0 -14 C4 -8 4 -2 0 4 C-4 -2 -4 -8 0 -14 Z" />
+          <path d="M-2 2 C-10 -2 -14 -8 -16 -12 C-9 -10 -4 -5 -2 2 Z" />
+          <path d="M2 2 C10 -2 14 -8 16 -12 C9 -10 4 -5 2 2 Z" />
+          <circle cx="0" cy="9" r="1.8" />
+        </g>
+
+        {/* Delicate Horizontal Hairlines around text */}
+        <line x1="48" y1="90" x2="132" y2="90" stroke="#C5984E" strokeWidth="0.7" strokeOpacity="0.6" />
+        <line x1="48" y1="136" x2="132" y2="136" stroke="#C5984E" strokeWidth="0.7" strokeOpacity="0.6" />
+
+        {/* Crisp Luxury Label */}
+        <text
+          x="90"
+          y="110"
+          textAnchor="middle"
+          fill="#6E4424"
+          fontFamily="Cormorant Garamond, Georgia, serif"
+          fontSize="16"
+          fontWeight="600"
+          letterSpacing="2.4"
+        >
+          TAP TO OPEN
+        </text>
+        <text
+          x="90"
+          y="128"
+          textAnchor="middle"
+          fill="#9E6F3A"
+          fontFamily="Cormorant Garamond, Georgia, serif"
+          fontSize="11.5"
+          fontStyle="italic"
+          letterSpacing="1.6"
+        >
+          {weddingConfig.couple.monogram}
+        </text>
+
+        {/* Center vertical gold split crease line */}
+        <line
+          x1="90"
+          y1="6"
+          x2="90"
+          y2="220"
+          stroke="#9A6C24"
+          strokeWidth="0.9"
+          strokeOpacity="0.55"
+        />
+      </svg>
+    </div>
   )
 }
 
 /**
- * ACT 1 — Butter-Smooth Single-Stage GSAP Opening:
- * Step 1: Sealed Blush-Ivory & Wine-Crimson Envelope (no guest name shown — pure surprise!)
- * Step 2: 4-Beat Unrushed GSAP Letter-Pull (~1.85s):
- *         Wax seal melts → 3D top flap swings open → floral Welcome Card glides up out of pocket
- *         → envelope eases gently down → surprise guest name fades in with petals & gold shimmer.
- * Step 3: Lotus Arch Iris Portal Bloom (~1.45s):
- *         Glowing antique-gold arch dilates outward like a palace portal, revealing Monish & Nandini
- *         already dancing in the golden spotlight underneath with zero flicker or DOM swaps.
+ * ACT 1 — Extravagant Luxury Gatefold Doors → Beaded Silk Curtains → Courtyard Card → Dancing Couple
+ * --------------------------------------------------------------------------------------------------
+ * Inspired directly by the reference video (reimagined in our Dusty Blush-Pink & Champagne-Gold theme):
+ * 1. Full-screen 3D Embossed Blush-Pink Botanical Gatefold Doors with center antique-gold seam
+ *    and ornate Baroque `TAP TO OPEN` plaque (no guest name shown — complete surprise!).
+ * 2. Tap `TAP TO OPEN` → Embossed doors split the Baroque plaque cleanly down the middle & slide apart
+ *    → Closed Champagne-Blush Pearl-Beaded Silk Curtains automatically sweep open seamlessly
+ *    → Reveals the Extravagant Silk-Draped Rose-Garden Fountain Courtyard Card with surprise guest name!
+ * 3. Tap the Courtyard Card → Smooth Golden Lotus Arch Iris Bloom directly into Monish & Nandini
+ *    dancing under the golden spotlight. Everything below remains untouched.
  */
 export function GlitterCurtainOpening({
   customGuestName,
@@ -148,9 +215,9 @@ export function GlitterCurtainOpening({
   onScrollToInvite,
 }: GlitterCurtainOpeningProps) {
   const reducedMotion = usePrefersReducedMotion()
-  const [phase, setPhase] = useState<OpeningPhase>('envelope')
+  const [phase, setPhase] = useState<OpeningPhase>('doors')
 
-  // Persistent DOM refs (never unmounted mid-animation!)
+  // Persistent GPU refs (zero unmounts mid-animation → 60fps locked!)
   const sparkleCanvasRef = useRef<HTMLCanvasElement>(null)
   const activeCanvasRef = useRef(true)
 
@@ -158,20 +225,19 @@ export function GlitterCurtainOpening({
   const coupleTextRef = useRef<HTMLDivElement>(null)
   const scrollCueRef = useRef<HTMLDivElement>(null)
 
-  const blushStageRef = useRef<HTMLDivElement>(null)
-  const cornerFloralsRef = useRef<HTMLDivElement>(null)
-  const welcomeCardRef = useRef<HTMLDivElement>(null)
-  const archHaloRef = useRef<HTMLDivElement>(null)
-  const welcomeSurpriseRef = useRef<HTMLDivElement>(null)
-  const welcomeTapCueRef = useRef<HTMLDivElement>(null)
+  const cardStageRef = useRef<HTMLDivElement>(null)
+  const cardBgRef = useRef<HTMLImageElement>(null)
+  const cardHaloRef = useRef<HTMLDivElement>(null)
+  const cardCopyRef = useRef<HTMLDivElement>(null)
+  const cardTapCueRef = useRef<HTMLDivElement>(null)
 
-  const envelopeLayerRef = useRef<HTMLDivElement>(null)
-  const envelopeHeaderRef = useRef<HTMLDivElement>(null)
-  const envelopeShellRef = useRef<HTMLDivElement>(null)
-  const flapRef = useRef<HTMLDivElement>(null)
-  const pocketCardRef = useRef<HTMLDivElement>(null)
-  const sealRef = useRef<HTMLButtonElement>(null)
-  const envelopePromptRef = useRef<HTMLDivElement>(null)
+  const curtainsWrapperRef = useRef<HTMLDivElement>(null)
+  const curtainLeftRef = useRef<HTMLDivElement>(null)
+  const curtainRightRef = useRef<HTMLDivElement>(null)
+
+  const doorsWrapperRef = useRef<HTMLDivElement>(null)
+  const doorLeftRef = useRef<HTMLDivElement>(null)
+  const doorRightRef = useRef<HTMLDivElement>(null)
 
   const activeTimelineRef = useRef<gsap.core.Timeline | null>(null)
 
@@ -186,23 +252,30 @@ export function GlitterCurtainOpening({
     })),
   )
 
-  // Preload dancing couple spotlight image immediately so GPU decode is done before reveal
+  // Preload all 4 luxury artworks immediately so zero decode hiccups occur on mobile
   useEffect(() => {
-    const img = new Image()
-    img.src = './curtain-couple-spotlight.jpg'
+    const urls = [
+      './envelope-doors-blush.jpg',
+      './silk-curtains-closed.jpg',
+      './courtyard-card-frame.jpg',
+      './curtain-couple-spotlight.jpg',
+    ]
+    urls.forEach((src) => {
+      const img = new Image()
+      img.src = src
+    })
   }, [])
 
-  // Initialize starting GPU states cleanly on mount
+  // Initial GPU transform setup
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.set(coupleImgRef.current, { scale: 1.1 })
+      gsap.set(coupleImgRef.current, { scale: 1.09 })
       gsap.set(coupleTextRef.current, { opacity: 0, y: -16 })
       gsap.set(scrollCueRef.current, { opacity: 0, y: 14 })
-      gsap.set(welcomeCardRef.current, { opacity: 0, y: 84, scale: 0.58 })
-      gsap.set(archHaloRef.current, { opacity: 0, scale: 0.72 })
-      gsap.set(welcomeTapCueRef.current, { opacity: 0, y: 10 })
-      if (welcomeSurpriseRef.current) {
-        gsap.set(welcomeSurpriseRef.current.children, { opacity: 0, y: 14 })
+      gsap.set(cardHaloRef.current, { opacity: 0, scale: 0.72 })
+      gsap.set(cardTapCueRef.current, { opacity: 0, y: 10 })
+      if (cardCopyRef.current) {
+        gsap.set(cardCopyRef.current.children, { opacity: 0, y: 14 })
       }
     })
     return () => {
@@ -211,7 +284,7 @@ export function GlitterCurtainOpening({
     }
   }, [])
 
-  // Single Persistent 60fps Drifting Blush Petals & Gold Sparkles Canvas (never restarts!)
+  // Single Persistent 60fps Drifting Blush Petals & Gold Sparkles Canvas over Courtyard Card
   useEffect(() => {
     const canvas = sparkleCanvasRef.current
     if (!canvas) return
@@ -232,19 +305,19 @@ export function GlitterCurtainOpening({
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      items = Array.from({ length: 64 }, (_, idx) => {
+      items = Array.from({ length: 52 }, (_, idx) => {
         const isPetal = idx % 3 === 0
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * (isPetal ? 0.38 : 0.14),
+          vx: (Math.random() - 0.5) * (isPetal ? 0.34 : 0.14),
           vy: isPetal
-            ? 0.28 + Math.random() * 0.45
-            : -0.14 - Math.random() * 0.22,
-          size: isPetal ? 4 + Math.random() * 5 : 1.3 + Math.random() * 2.5,
-          alpha: 0.32 + Math.random() * 0.5,
+            ? 0.24 + Math.random() * 0.4
+            : -0.12 - Math.random() * 0.2,
+          size: isPetal ? 3.8 + Math.random() * 4.6 : 1.2 + Math.random() * 2.2,
+          alpha: 0.28 + Math.random() * 0.45,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.02 + Math.random() * 0.04,
+          speed: 0.02 + Math.random() * 0.036,
           kind: isPetal ? 'petal' : 'sparkle',
           color:
             PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
@@ -264,20 +337,20 @@ export function GlitterCurtainOpening({
       for (const item of items) {
         item.phase += item.speed
         item.x +=
-          item.vx + (item.kind === 'petal' ? Math.sin(item.phase) * 0.28 : 0)
+          item.vx + (item.kind === 'petal' ? Math.sin(item.phase) * 0.25 : 0)
         item.y += item.vy
         item.rotation += item.rotSpeed
 
-        if (item.y > height + 18) {
-          item.y = -14
+        if (item.y > height + 16) {
+          item.y = -12
           item.x = Math.random() * width
         }
-        if (item.y < -18) {
-          item.y = height + 14
+        if (item.y < -16) {
+          item.y = height + 12
           item.x = Math.random() * width
         }
-        if (item.x < -18) item.x = width + 14
-        if (item.x > width + 18) item.x = -14
+        if (item.x < -16) item.x = width + 12
+        if (item.x > width + 16) item.x = -12
 
         const twinkle = 0.45 + 0.55 * Math.sin(item.phase)
         ctx.save()
@@ -291,7 +364,7 @@ export function GlitterCurtainOpening({
           ctx.ellipse(0, 0, item.size * 0.65, item.size, 0, 0, Math.PI * 2)
           ctx.fill()
         } else {
-          const s = item.size * 2.05
+          const s = item.size * 2
           ctx.beginPath()
           ctx.moveTo(item.x, item.y - s)
           ctx.lineTo(item.x + s * 0.28, item.y - s * 0.28)
@@ -319,15 +392,12 @@ export function GlitterCurtainOpening({
   }, [])
 
   // =========================================================================
-  // STEP 1 → STEP 2: 4-Beat Unrushed GSAP Envelope Unboxing (~1.85s)
+  // STEP 1 → STEP 2: Embossed Doors Split → Beaded Silk Curtains Sweep Open
+  //                  → Courtyard Fountain Welcome Card Blooms In (~2.6s)
   // =========================================================================
-  const handleOpenSeal = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (phase !== 'envelope') return
-    setPhase('opening')
-
-    const rect = e.currentTarget.getBoundingClientRect()
-    const originX = (rect.left + rect.width / 2) / window.innerWidth
-    const originY = (rect.top + rect.height / 2) / window.innerHeight
+  const handleOpenDoors = async () => {
+    if (phase !== 'doors') return
+    setPhase('unveiling-card')
 
     await unlockAudio()
     triggerHaptic([14, 24, 14])
@@ -335,140 +405,132 @@ export function GlitterCurtainOpening({
 
     if (!reducedMotion) {
       confetti({
-        particleCount: 38,
-        spread: 74,
+        particleCount: 34,
+        spread: 76,
         startVelocity: 22,
-        gravity: 0.56,
+        gravity: 0.52,
         ticks: 135,
-        scalar: 0.82,
-        origin: { x: originX, y: originY },
-        colors: ['#E5BE6A', '#F3DC9D', '#E8A3B5', '#7D1935', '#F9DCE4'],
+        scalar: 0.8,
+        origin: { x: 0.5, y: 0.5 },
+        colors: ['#E5BE6A', '#F3DC9D', '#E8A3B5', '#F9DCE4', '#7D1935'],
         disableForReducedMotion: true,
       })
     }
 
     if (reducedMotion) {
-      gsap.set(envelopeLayerRef.current, { autoAlpha: 0 })
-      gsap.set(welcomeCardRef.current, { opacity: 1, y: 0, scale: 1 })
-      if (welcomeSurpriseRef.current) {
-        gsap.set(welcomeSurpriseRef.current.children, { opacity: 1, y: 0 })
+      gsap.set([doorsWrapperRef.current, curtainsWrapperRef.current], {
+        autoAlpha: 0,
+      })
+      if (cardCopyRef.current) {
+        gsap.set(cardCopyRef.current.children, { opacity: 1, y: 0 })
       }
-      gsap.set(welcomeTapCueRef.current, { opacity: 1, y: 0 })
-      setPhase('welcome')
+      gsap.set(cardTapCueRef.current, { opacity: 1, y: 0 })
+      setPhase('card')
       return
     }
 
     const tl = gsap.timeline({
-      onComplete: () => setPhase('welcome'),
+      onComplete: () => setPhase('card'),
     })
     activeTimelineRef.current = tl
 
-    // Beat 1 (0.00s–0.42s): Wax seal glows & dissolves cleanly; envelope prompt fades softly
+    // Beat 1 (0.00s – 1.35s): Left & Right embossed botanical doors slide apart,
+    // cleanly splitting the ornate Baroque `TAP TO OPEN` plaque down its center!
     tl.to(
-      sealRef.current,
+      doorLeftRef.current,
       {
-        scale: 1.38,
-        opacity: 0,
-        duration: 0.42,
-        ease: 'power2.out',
+        xPercent: -104,
+        duration: 1.35,
+        ease: 'power3.inOut',
       },
       0,
     )
       .to(
-        [envelopeHeaderRef.current, envelopePromptRef.current],
+        doorRightRef.current,
         {
-          opacity: 0,
-          y: -10,
-          duration: 0.38,
-          ease: 'power2.out',
-        },
-        0.04,
-      )
-      // Beat 2 (0.18s–1.00s): 3D top flap unfolds all the way back first
-      .to(
-        flapRef.current,
-        {
-          rotateX: -178,
-          duration: 0.82,
+          xPercent: 104,
+          duration: 1.35,
           ease: 'power3.inOut',
         },
-        0.18,
+        0,
       )
-      // Drop flap behind rising letter cleanly at the 90° vertical midpoint
-      .set(flapRef.current, { zIndex: 5 }, 0.56)
-      // Beat 3 (0.72s–1.46s): Inner floral card glides upward out of envelope pocket
+      .set(doorsWrapperRef.current, { autoAlpha: 0 }, 1.36)
+
+      // Beat 2 (0.92s – 2.38s): Closed champagne-blush pearl-beaded silk curtains
+      // smoothly sweep outward & draw up toward the sculpted upper swags!
       .to(
-        pocketCardRef.current,
+        curtainLeftRef.current,
         {
-          y: '-66%',
-          duration: 0.72,
-          ease: 'power3.out',
-        },
-        0.72,
-      )
-      // Envelope gently drifts down & dissolves while full Arched Welcome Card rises seamlessly
-      .to(
-        envelopeShellRef.current,
-        {
-          y: 125,
-          scale: 0.9,
-          opacity: 0,
-          duration: 0.78,
-          ease: 'power2.inOut',
+          xPercent: -102,
+          scaleX: 0.52,
+          skewX: 5,
+          transformOrigin: 'left top',
+          duration: 1.46,
+          ease: 'power3.inOut',
         },
         0.92,
       )
       .to(
-        envelopeLayerRef.current,
+        curtainRightRef.current,
+        {
+          xPercent: 102,
+          scaleX: 0.52,
+          skewX: -5,
+          transformOrigin: 'right top',
+          duration: 1.46,
+          ease: 'power3.inOut',
+        },
+        0.92,
+      )
+      .to(
+        curtainsWrapperRef.current,
         {
           autoAlpha: 0,
-          duration: 0.38,
+          duration: 0.45,
           ease: 'power2.out',
         },
-        1.32,
+        2.02,
       )
-      .to(
-        welcomeCardRef.current,
-        {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.96,
-          ease: 'expo.out',
-        },
-        0.88,
+
+      // Subtle gentle settle on the revealed courtyard garden fountain background
+      .fromTo(
+        cardBgRef.current,
+        { scale: 1.04 },
+        { scale: 1, duration: 1.45, ease: 'power2.out' },
+        1.05,
       )
-      // Beat 4 (1.26s–1.92s): Surprise Guest Name + florals stagger in gently!
+
+      // Beat 3 (1.72s – 2.65s): Surprise Guest Name & Monish & Nandini typography
+      // stagger cleanly into the uncluttered warm ivory parchment center!
       .to(
-        welcomeSurpriseRef.current
-          ? Array.from(welcomeSurpriseRef.current.children)
-          : [],
+        cardCopyRef.current ? Array.from(cardCopyRef.current.children) : [],
         {
           opacity: 1,
           y: 0,
-          duration: 0.66,
+          duration: 0.72,
           stagger: 0.085,
           ease: 'power3.out',
         },
-        1.26,
+        1.72,
       )
       .to(
-        welcomeTapCueRef.current,
+        cardTapCueRef.current,
         {
           opacity: 1,
           y: 0,
           duration: 0.55,
           ease: 'power2.out',
         },
-        1.64,
+        2.25,
       )
   }
 
   // =========================================================================
-  // STEP 2 → STEP 3: Lotus Arch Iris Portal Bloom (~1.5s)
+  // STEP 2 → STEP 3: Tap Courtyard Card → Golden Iris Portal Bloom
+  //                  → Monish & Nandini Dancing Under Golden Spotlight (~1.45s)
   // =========================================================================
-  const handleIrisBloom = async () => {
-    if (phase !== 'welcome') return
+  const handleRevealCouple = async () => {
+    if (phase !== 'card') return
     setPhase('blooming')
 
     await unlockAudio()
@@ -478,12 +540,12 @@ export function GlitterCurtainOpening({
     if (!reducedMotion) {
       confetti({
         particleCount: 34,
-        spread: 110,
+        spread: 112,
         startVelocity: 26,
         gravity: 0.42,
         ticks: 120,
         scalar: 0.8,
-        origin: { x: 0.5, y: 0.46 },
+        origin: { x: 0.5, y: 0.48 },
         colors: ['#F3DC9D', '#E5BE6A', '#F4C6D2', '#FFF6DC'],
         disableForReducedMotion: true,
       })
@@ -491,7 +553,7 @@ export function GlitterCurtainOpening({
 
     if (reducedMotion) {
       activeCanvasRef.current = false
-      gsap.set(blushStageRef.current, { autoAlpha: 0 })
+      gsap.set(cardStageRef.current, { autoAlpha: 0 })
       gsap.set(coupleImgRef.current, { scale: 1.02 })
       gsap.set(coupleTextRef.current, { opacity: 1, y: 0 })
       gsap.set(scrollCueRef.current, { opacity: 1, y: 0 })
@@ -509,9 +571,9 @@ export function GlitterCurtainOpening({
     })
     activeTimelineRef.current = tl
 
-    // 1. Inner welcome copy softens cleanly so nothing stretches during arch expansion
+    // 1. Center typography gently fades so nothing stretches during iris expansion
     tl.to(
-      [welcomeSurpriseRef.current, welcomeTapCueRef.current],
+      [cardCopyRef.current, cardTapCueRef.current],
       {
         opacity: 0,
         scale: 0.94,
@@ -520,57 +582,37 @@ export function GlitterCurtainOpening({
       },
       0,
     )
-      // 2. Warm golden spotlight halo blooms inside the antique-gold arch doorway
+      // 2. Warm golden spotlight halo blooms from the center of the silk-draped courtyard
       .to(
-        archHaloRef.current,
+        cardHaloRef.current,
         {
-          opacity: 0.95,
-          scale: 1.35,
-          duration: 0.52,
+          opacity: 0.92,
+          scale: 1.5,
+          duration: 0.54,
           ease: 'power2.out',
         },
         0.06,
       )
-      // 3. Royal Arch Portal dilates outward like stepping through a palace doorway!
+      // 3. Courtyard card portal dilates smoothly outward like stepping through royal drapes
       .to(
-        welcomeCardRef.current,
+        cardStageRef.current,
         {
-          scale: 3.15,
+          scale: 2.35,
           duration: 1.18,
           ease: 'power3.inOut',
         },
-        0.18,
+        0.16,
       )
       .to(
-        welcomeCardRef.current,
-        {
-          opacity: 0,
-          duration: 0.62,
-          ease: 'power2.in',
-        },
-        0.58,
-      )
-      // 4. Corner florals drift outward past the edges + blush veil dissolves smoothly
-      .to(
-        cornerFloralsRef.current,
-        {
-          scale: 1.32,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power2.inOut',
-        },
-        0.2,
-      )
-      .to(
-        blushStageRef.current,
+        cardStageRef.current,
         {
           autoAlpha: 0,
-          duration: 0.78,
+          duration: 0.68,
           ease: 'power2.inOut',
         },
-        0.48,
+        0.52,
       )
-      // 5. Dancing couple gently settles into focus underneath + names glide in
+      // 4. Dancing couple settles into crisp focus + names glide in smoothly
       .to(
         coupleImgRef.current,
         {
@@ -578,7 +620,7 @@ export function GlitterCurtainOpening({
           duration: 1.45,
           ease: 'power2.out',
         },
-        0.25,
+        0.24,
       )
       .to(
         coupleTextRef.current,
@@ -588,17 +630,17 @@ export function GlitterCurtainOpening({
           duration: 1.0,
           ease: 'power3.out',
         },
-        0.72,
+        0.7,
       )
       .to(
         scrollCueRef.current,
         {
           opacity: 1,
           y: 0,
-          duration: 0.75,
+          duration: 0.72,
           ease: 'power2.out',
         },
-        1.05,
+        1.04,
       )
   }
 
@@ -618,7 +660,6 @@ export function GlitterCurtainOpening({
           className="h-full w-full object-cover object-[50%_72%] will-change-transform"
         />
 
-        {/* Warm diagonal spotlight breathing overlay */}
         <div
           className="animate-spotlight-breathe absolute inset-0"
           style={{
@@ -627,7 +668,6 @@ export function GlitterCurtainOpening({
           }}
         />
 
-        {/* Upper vignette ensures crisp legibility for calligraphic names */}
         <div
           className="absolute inset-0"
           style={{
@@ -636,7 +676,6 @@ export function GlitterCurtainOpening({
           }}
         />
 
-        {/* Floating golden dust motes rising through the spotlight */}
         {phase === 'blooming' || phase === 'revealed'
           ? dustMotes.map((mote) => (
               <span
@@ -716,297 +755,200 @@ export function GlitterCurtainOpening({
       </div>
 
       {/* =====================================================================
-          PERSISTENT LAYER 1 & 2: Blush-Ivory Stage (Envelope + Floral Welcome)
-          Never unmounts during animations → ZERO flicker!
+          PERSISTENT LAYERS 1, 2 & 3: Luxury Opening Theatre Wrapper
+          Full-bleed edge-to-edge on mobile; elegantly centered 9:16 portrait
+          framing on wide desktop monitors so swags & fountain never crop!
          ===================================================================== */}
       <div
-        ref={blushStageRef}
-        className={`blush-ivory-canvas absolute inset-0 z-20 flex items-center justify-center overflow-hidden text-[#2B1410] ${
+        ref={cardStageRef}
+        className={`absolute inset-0 z-20 flex items-center justify-center overflow-hidden bg-[#2C1219] will-change-transform ${
           phase === 'revealed' ? 'pointer-events-none' : 'pointer-events-auto'
         }`}
       >
-        {/* Single Persistent 60fps Drifting Blush Petals & Gold Sparkles Canvas */}
-        <canvas
-          ref={sparkleCanvasRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        />
-
-        {/* Corner Watercolor Botanical Bouquets */}
+        {/* 9:16 Portrait Luxury Stage (100% full-bleed on phones, refined frame on desktop) */}
         <div
-          ref={cornerFloralsRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 will-change-transform"
-        >
-          <CornerFloralSprig className="absolute -left-3 -top-3 h-40 w-40 opacity-90 sm:h-48 sm:w-48" />
-          <CornerFloralSprig className="absolute -right-3 -top-3 h-40 w-40 -scale-x-100 opacity-90 sm:h-48 sm:w-48" />
-          <CornerFloralSprig className="absolute -bottom-3 -left-3 h-40 w-40 -scale-y-100 opacity-85 sm:h-48 sm:w-48" />
-          <CornerFloralSprig className="absolute -bottom-3 -right-3 h-40 w-40 -scale-x-100 -scale-y-100 opacity-85 sm:h-48 sm:w-48" />
-        </div>
-
-        {/* -----------------------------------------------------------------
-            STEP 2: FLOWERY & SPARKLY SURPRISE WELCOME ARCH (Lotus Arch Iris!)
-           ----------------------------------------------------------------- */}
-        <div
-          onClick={phase === 'welcome' ? handleIrisBloom : undefined}
-          role={phase === 'welcome' ? 'button' : undefined}
-          tabIndex={phase === 'welcome' ? 0 : -1}
+          onClick={phase === 'card' ? handleRevealCouple : undefined}
+          role={phase === 'card' ? 'button' : undefined}
+          tabIndex={phase === 'card' ? 0 : -1}
           onKeyDown={(e) => {
-            if (phase === 'welcome' && (e.key === 'Enter' || e.key === ' ')) {
+            if (phase === 'card' && (e.key === 'Enter' || e.key === ' ')) {
               e.preventDefault()
-              void handleIrisBloom()
+              void handleRevealCouple()
             }
           }}
           aria-label={
-            phase === 'welcome'
-              ? 'Tap to bloom the lotus arch and reveal Monish and Nandini'
+            phase === 'card'
+              ? 'Tap the wedding invitation card to reveal Monish and Nandini'
               : undefined
           }
-          className={`relative z-10 flex w-full max-w-[404px] flex-col items-center justify-center px-5 ${
-            phase === 'welcome'
-              ? 'cursor-pointer pointer-events-auto'
-              : 'pointer-events-none'
+          className={`relative h-full w-full max-w-[520px] overflow-hidden bg-[#F4E6DA] text-[#3B1B24] shadow-[0_0_80px_rgba(0,0,0,0.65)] ${
+            phase === 'card' ? 'cursor-pointer' : ''
           }`}
         >
+          {/* LAYER 1: Extravagant Silk-Draped Rose-Garden Fountain Courtyard Card */}
+          <img
+            ref={cardBgRef}
+            src="./courtyard-card-frame.jpg"
+            alt="Champagne-blush silk draped royal garden fountain wedding card"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+          />
+
+          {/* 60fps Drifting Blush Petals & Gold Sparkles Canvas */}
+          <canvas
+            ref={sparkleCanvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+          />
+
+          {/* Expanding Golden Spotlight Halo (ignites when user taps Courtyard Card) */}
           <div
-            ref={welcomeCardRef}
-            className="relative flex w-full flex-col items-center overflow-hidden rounded-t-[196px] rounded-b-[28px] border border-[#E4C6CC] bg-white/88 px-7 pb-10 pt-14 text-center shadow-[0_32px_74px_-20px_rgba(92,24,42,0.24)] backdrop-blur-md will-change-transform"
-          >
-            {/* Expanding Golden Spotlight Portal Halo (ignites on tap!) */}
-            <div
-              ref={archHaloRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-4 rounded-t-[180px] rounded-b-[22px] bg-[radial-gradient(circle_at_50%_46%,rgba(255,232,168,0.92)_0%,rgba(229,182,92,0.52)_42%,rgba(125,25,53,0.16)_78%,transparent_100%)] will-change-transform"
-            />
+            ref={cardHaloRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_50%_48%,rgba(255,232,168,0.95)_0%,rgba(229,182,92,0.52)_42%,rgba(125,25,53,0.16)_76%,transparent_100%)] will-change-transform"
+          />
 
-            {/* Inner Antique-Gold Hairline Royal Arch */}
+          {/* Centered Typography inside the clean ivory parchment heart of the Courtyard Card */}
+          <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-8 pb-[24%] pt-[22%] text-center">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-3 rounded-t-[182px] rounded-b-[20px] border border-[#D4AF6A]/75"
-            />
-
-            {/* Soft permanent floral blush glow near arch crown */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-4 h-36 w-56 rounded-full bg-[radial-gradient(circle,rgba(242,188,202,0.45),transparent_70%)]"
-            />
-
-            {/* Surprise Welcome Copy (staggers in AFTER envelope opens!) */}
-            <div
-              ref={welcomeSurpriseRef}
-              className="relative z-10 flex flex-col items-center"
+              ref={cardCopyRef}
+              className="flex flex-col items-center will-change-transform"
             >
-              <p className="font-devanagari text-xs font-semibold tracking-[0.16em] text-[#7D1935]">
+              <p className="font-devanagari text-[11px] font-semibold tracking-[0.16em] text-[#7D1935]">
                 {weddingConfig.couple.devanagariInvocation}
               </p>
 
-              <div className="my-3.5 h-px w-20 bg-gradient-to-r from-transparent via-[#C89742]/80 to-transparent" />
-
-              <p className="text-[10.5px] font-semibold tracking-[0.28em] text-[#9A6070] uppercase">
+              <p className="mt-2.5 text-[10px] font-semibold tracking-[0.26em] text-[#8F5B67] uppercase">
                 {customGuestName ? 'Warmly Welcoming You' : 'Warmly Welcoming'}
               </p>
 
-              <h2 className="mt-2 font-script text-[48px] leading-[1.06] text-[#7D1935] sm:text-[54px]">
+              <h2 className="mt-1.5 font-script text-[44px] leading-[1.06] text-[#7D1935] sm:text-[50px]">
                 {customGuestName ?? DEFAULT_GENERIC_GREETING}
               </h2>
 
-              <p className="mt-4 max-w-[270px] font-serif text-[16px] leading-relaxed italic text-[#6B464F]">
-                With the blessings of our families, we joyfully invite you to
-                celebrate the wedding of
+              <div className="my-2.5 h-px w-20 bg-gradient-to-r from-transparent via-[#C89742]/80 to-transparent" />
+
+              <p className="max-w-[260px] font-serif text-[14.5px] leading-snug italic text-[#5F3C46]">
+                We&rsquo;re getting married &amp; joyfully invite you to celebrate
               </p>
 
-              <p className="mt-3 font-serif text-[28px] font-semibold tracking-wide text-[#7D1935]">
+              <p className="mt-2 font-script text-[42px] leading-[0.95] text-[#6B172F] sm:text-[48px]">
                 {weddingConfig.couple.groom}
-                <span className="mx-2 font-script text-[30px] font-normal text-[#C89742]">
-                  &amp;
-                </span>
+                <span className="mx-2 text-[28px] text-[#B8832E]">&amp;</span>
                 {weddingConfig.couple.bride}
               </p>
 
-              <div className="my-4 h-px w-24 bg-gradient-to-r from-transparent via-[#D7B377] to-transparent" />
-
-              <p className="text-[10.5px] font-semibold tracking-[0.24em] text-[#8F5B67] uppercase">
+              <p className="mt-2 text-[10px] font-semibold tracking-[0.24em] text-[#7D4B55] uppercase">
                 {weddingConfig.mainDate.dateRangeDisplay}
               </p>
-              <p className="mt-1 text-[11.5px] text-[#7D5E64]">
+              <p className="mt-0.5 text-[11px] text-[#7A565D]">
                 {weddingConfig.mainDate.city}
               </p>
             </div>
 
-            {/* Interactive Tap Prompt */}
-            <div ref={welcomeTapCueRef} className="relative z-10 mt-7">
-              <span className="animate-float-slow inline-flex items-center gap-2 rounded-full bg-[#7D1935] px-6 py-2.5 text-[10.5px] font-semibold tracking-[0.22em] text-white uppercase shadow-[0_12px_26px_-8px_rgba(125,25,53,0.48)]">
-                <Sparkles className="h-3.5 w-3.5 text-[#F3DC9D]" />
-                Tap to Unveil
+            <div ref={cardTapCueRef} className="mt-5">
+              <span className="animate-float-slow inline-flex items-center gap-1.5 rounded-full border border-[#D4B07A]/70 bg-[#7D1935] px-5 py-2 text-[10px] font-semibold tracking-[0.22em] text-[#FFF8F0] uppercase shadow-[0_10px_24px_-6px_rgba(125,25,53,0.48)]">
+                <Sparkles className="h-3 w-3 text-[#F3DC9D]" />
+                Tap to Reveal
               </span>
             </div>
           </div>
-        </div>
 
-        {/* -----------------------------------------------------------------
-            STEP 1: SEALED BLUSH-IVORY & WINE-CRIMSON ENVELOPE (Surprise!)
-            No guest name displayed here — revealed only when unsealed.
-           ----------------------------------------------------------------- */}
-        <div
-          ref={envelopeLayerRef}
-          className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-5 py-10 text-center ${
-            phase === 'envelope' ? 'pointer-events-auto' : 'pointer-events-none'
-          }`}
-        >
-          <div ref={envelopeHeaderRef} className="flex flex-col items-center">
-            <p className="font-devanagari text-xs font-medium tracking-[0.16em] text-[#7D1935]">
-              {weddingConfig.couple.devanagariInvocation}
-            </p>
-            <p className="mt-2 text-[10.5px] font-semibold tracking-[0.28em] text-[#9A6070] uppercase">
-              A Wedding Invitation
-            </p>
-          </div>
-
-          {/* 3D Blush-Ivory & Wine-Crimson Envelope Assembly */}
+          {/* =================================================================
+              LAYER 2: Closed Champagne-Blush Pearl-Beaded Silk Curtains
+              Automatically sweep outward right after embossed doors part!
+             ================================================================= */}
           <div
-            ref={envelopeShellRef}
-            className="relative mt-7 w-full max-w-[332px] will-change-transform"
-            style={{ perspective: '1200px' }}
+            ref={curtainsWrapperRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 flex overflow-hidden"
           >
+            {/* Left Beaded Silk Curtain Half */}
             <div
-              className="relative aspect-[1.36/1] w-full rounded-[16px] border border-[#E1C4C8] bg-[linear-gradient(155deg,#FFFDFB_0%,#FAF0ED_52%,#F2E1DF_100%)] shadow-[0_28px_60px_-16px_rgba(92,24,42,0.28),0_2px_10px_rgba(181,129,31,0.16)]"
-              style={{ transformStyle: 'preserve-3d' }}
+              ref={curtainLeftRef}
+              className="relative h-full w-1/2 overflow-hidden shadow-[14px_0_32px_rgba(48,18,22,0.34)] will-change-transform"
             >
-              {/* Wine-Crimson Velvet Interior Liner (revealed when flap opens) */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-2 overflow-hidden rounded-[11px] bg-[linear-gradient(160deg,#6E132B_0%,#8E1D3B_55%,#4C0B1D_100%)]"
-              >
-                <div
-                  className="h-full w-full opacity-22"
-                  style={{
-                    backgroundImage:
-                      'radial-gradient(#F3DC9D 1px, transparent 1px)',
-                    backgroundSize: '12px 12px',
-                  }}
-                />
-              </div>
+              <img
+                src="./silk-curtains-closed.jpg"
+                alt=""
+                className="absolute inset-y-0 left-0 h-full w-[200%] max-w-none object-cover object-center"
+              />
+              {/* Soft warm rose-blush harmonization veil matching courtyard swags */}
+              <div className="absolute inset-0 bg-[#F2C3CA]/18 mix-blend-soft-light" />
+            </div>
 
-              {/* Inner Floral Letter Sneak Peek (glides up smoothly after flap opens) */}
-              <div
-                ref={pocketCardRef}
-                aria-hidden="true"
-                className="absolute inset-x-4 bottom-3 top-5 z-10 flex flex-col items-center justify-center rounded-[10px] border border-[#DFC085]/75 bg-[#FFFDFB] px-4 text-center shadow-md will-change-transform"
-              >
-                <p className="font-script text-[26px] leading-none text-[#7D1935]">
-                  {weddingConfig.couple.groom} &amp; {weddingConfig.couple.bride}
-                </p>
-                <p className="mt-1 text-[9px] tracking-[0.22em] text-[#9A6E76] uppercase">
-                  18 &amp; 20 Feb 2027
-                </p>
-              </div>
-
-              {/* Envelope Front Pocket Folds */}
-              <svg
-                viewBox="0 0 328 240"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 z-20 h-full w-full rounded-[15px]"
-                aria-hidden="true"
-              >
-                <polygon
-                  points="0,0 164,132 0,240"
-                  fill="#FAF0EE"
-                  stroke="#E5C8CD"
-                  strokeWidth="1"
-                />
-                <polygon
-                  points="328,0 164,132 328,240"
-                  fill="#F6E8E6"
-                  stroke="#E5C8CD"
-                  strokeWidth="1"
-                />
-                <polygon
-                  points="0,240 164,118 328,240"
-                  fill="#FFFBF9"
-                  stroke="#E3C3C9"
-                  strokeWidth="1.2"
-                />
-                <rect
-                  x="8"
-                  y="8"
-                  width="312"
-                  height="224"
-                  rx="10"
-                  fill="none"
-                  stroke="#C89742"
-                  strokeWidth="0.8"
-                  strokeOpacity="0.45"
-                />
-              </svg>
-
-              {/* 3D Animated Top Envelope Flap */}
-              <div
-                ref={flapRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[58%] origin-top will-change-transform"
-                style={{ transformStyle: 'preserve-3d' }}
-              >
-                <svg
-                  viewBox="0 0 328 140"
-                  preserveAspectRatio="none"
-                  className="h-full w-full drop-shadow-[0_6px_12px_rgba(92,24,42,0.14)]"
-                >
-                  <defs>
-                    <linearGradient
-                      id="envelopeFlapGrad"
-                      x1="0%"
-                      y1="0%"
-                      x2="0%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stopColor="#FFFDFC" />
-                      <stop offset="100%" stopColor="#F4E3E1" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M2,2 L326,2 L174,132 Q164,140 154,132 Z"
-                    fill="url(#envelopeFlapGrad)"
-                    stroke="#DFBEC4"
-                    strokeWidth="1.2"
-                  />
-                  <path
-                    d="M14,8 L164,126 L314,8"
-                    fill="none"
-                    stroke="#7D1935"
-                    strokeWidth="0.9"
-                    strokeOpacity="0.32"
-                  />
-                </svg>
-              </div>
-
-              {/* Interactive Antique Gold Wax Seal (`M & N`) */}
-              <button
-                ref={sealRef}
-                type="button"
-                onClick={handleOpenSeal}
-                disabled={phase !== 'envelope'}
-                aria-label="Tap the antique gold wax seal to open the wedding invitation"
-                className="antique-wax-seal animate-seal-pulse group absolute left-1/2 top-[53%] z-40 flex h-[78px] w-[78px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-2 border-[#F5DF9F]/85 will-change-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7D1935] active:scale-95"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-1.5 rounded-full border border-[#734A0E]/45 shadow-[inset_0_1px_2px_rgba(255,248,220,0.65)]"
-                />
-                <span className="relative font-serif text-[19px] font-semibold tracking-wider text-[#5A3606] drop-shadow-[0_1px_0_rgba(255,246,214,0.7)]">
-                  {weddingConfig.couple.monogram}
-                </span>
-              </button>
+            {/* Right Beaded Silk Curtain Half */}
+            <div
+              ref={curtainRightRef}
+              className="relative h-full w-1/2 overflow-hidden shadow-[-14px_0_32px_rgba(48,18,22,0.34)] will-change-transform"
+            >
+              <img
+                src="./silk-curtains-closed.jpg"
+                alt=""
+                className="absolute inset-y-0 right-0 h-full w-[200%] max-w-none object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-[#F2C3CA]/18 mix-blend-soft-light" />
             </div>
           </div>
 
+          {/* =================================================================
+              LAYER 3: Full-Screen 3D Embossed Blush-Pink Botanical Gatefold Doors
+                       + Split Ornate Baroque `TAP TO OPEN` Plaque!
+             ================================================================= */}
           <div
-            ref={envelopePromptRef}
-            className="animate-float-slow mt-7 flex flex-col items-center"
+            ref={doorsWrapperRef}
+            className={`absolute inset-0 z-30 flex overflow-hidden ${
+              phase === 'doors' ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
           >
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#7D1935] uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#C89742]" />
-              Tap the wax seal to open
-            </p>
+            {/* Left Embossed Gatefold Door Half */}
+            <div
+              ref={doorLeftRef}
+              className="relative h-full w-1/2 overflow-hidden shadow-[16px_0_36px_rgba(52,16,26,0.38)] will-change-transform"
+            >
+              <img
+                src="./envelope-doors-blush.jpg"
+                alt=""
+                className="pointer-events-none absolute inset-y-0 left-0 h-full w-[200%] max-w-none object-cover object-center"
+              />
+              <BaroqueTapPlaque side="left" />
+            </div>
+
+            {/* Right Embossed Gatefold Door Half */}
+            <div
+              ref={doorRightRef}
+              className="relative h-full w-1/2 overflow-hidden shadow-[-16px_0_36px_rgba(52,16,26,0.38)] will-change-transform"
+            >
+              <img
+                src="./envelope-doors-blush.jpg"
+                alt=""
+                className="pointer-events-none absolute inset-y-0 right-0 h-full w-[200%] max-w-none object-cover object-center"
+              />
+              <BaroqueTapPlaque side="right" />
+            </div>
+
+            {/* Full-screen Accessible Tap Surface over Doors & Plaque */}
+            {phase === 'doors' ? (
+              <button
+                type="button"
+                onClick={handleOpenDoors}
+                aria-label="Tap to open the luxury embossed wedding invitation doors"
+                className="group absolute inset-0 z-30 flex cursor-pointer flex-col items-center justify-between py-10 focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#C89742]"
+              >
+                <span className="rounded-full border border-white/55 bg-[#FFF7F2]/70 px-4 py-1 font-devanagari text-[11px] font-semibold tracking-[0.16em] text-[#7D1935] shadow-xs backdrop-blur-xs">
+                  {weddingConfig.couple.devanagariInvocation}
+                </span>
+
+                {/* Subtle breathing golden ring centered directly behind the plaque */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none h-24 w-24 rounded-full border border-[#E5BE6A]/65 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                <span className="animate-float-slow rounded-full border border-[#DFC0A8]/80 bg-[#FFF8F2]/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.22em] text-[#6E3E2E] uppercase shadow-xs backdrop-blur-xs">
+                  Tap anywhere to open
+                </span>
+              </button>
+            ) : null}
           </div>
         </div>
       </div>
